@@ -1,0 +1,41 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Logo</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 0; }
+  .wrap {
+    display: grid; grid-template-columns: 1fr 1fr; height: 220px;
+  }
+  .pane {
+    display: flex; align-items: center; justify-content: center;
+    gap: 16px; padding: 24px;
+  }
+  .light { background: var(--neutral-0); border-right: 1px solid var(--border-subtle); }
+  .dark  { background: var(--neutral-900); color: #fff; }
+  .wordmark {
+    font-size: 30px; font-weight: 800; letter-spacing: -0.028em;
+    font-family: 'Manrope', system-ui, sans-serif;
+  }
+  .wordmark.light { color: var(--neutral-900); }
+  .wordmark.dark  { color: #fff; }
+  .glyph { width: 56px; height: 56px; }
+</style>
+</head><body>
+<div class="wrap">
+  <div class="pane light">
+    <svg class="glyph" viewBox="0 0 48 48" fill="none">
+      <rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5"/>
+      <path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="35.5" cy="14" r="3" fill="#10B981"/>
+    </svg>
+    <div class="wordmark light">DiChurch</div>
+  </div>
+  <div class="pane dark">
+    <svg class="glyph" viewBox="0 0 48 48" fill="none">
+      <rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5"/>
+      <path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="35.5" cy="14" r="3" fill="#10B981"/>
+    </svg>
+    <div class="wordmark dark">DiChurch</div>
+  </div>
+</div>
+</body></html>

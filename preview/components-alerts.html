@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Alerts</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 18px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .alert {
+    display: flex; gap: 12px; padding: 12px 14px; border-radius: 12px;
+    align-items: flex-start;
+  }
+  .alert svg { width: 18px; height: 18px; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; margin-top: 1px; }
+  .alert .title { font-size: 13px; font-weight: 600; }
+  .alert .body { font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+  .a-info    { background: #EAF0FE; color: #3730A3; }
+  .a-success { background: #E4F6EC; color: #0A6940; }
+  .a-warn    { background: #FDF1DD; color: #92450C; }
+  .a-danger  { background: #FBE5E5; color: #A11919; }
+  .a-info svg, .a-info .body    { stroke: #3730A3; color: #1F2433; }
+  .a-success svg, .a-success .body { stroke: #0A6940; color: #1F2433; }
+  .a-warn svg, .a-warn .body    { stroke: #92450C; color: #1F2433; }
+  .a-danger svg, .a-danger .body  { stroke: #A11919; color: #1F2433; }
+</style></head><body>
+<div class="alert a-info">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+  <div><div class="title">Lembrete</div><div class="body">Você ainda não convidou voluntários para a escala de domingo.</div></div>
+</div>
+<div class="alert a-success">
+  <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+  <div><div class="title">Escala salva</div><div class="body">A escala de 18 de mai. foi salva e os voluntários foram notificados.</div></div>
+</div>
+<div class="alert a-warn">
+  <svg viewBox="0 0 24 24"><path d="M10.3 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+  <div><div class="title">Conflito de agenda</div><div class="body">Marina tem outra escala no mesmo horário — Ensino, 09h.</div></div>
+</div>
+<div class="alert a-danger">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+  <div><div class="title">Pagamento recusado</div><div class="body">Atualize o método de pagamento para manter o plano ativo.</div></div>
+</div>
+</body></html>

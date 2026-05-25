@@ -1,0 +1,405 @@
+/* ============================================================================
+   DiChurch — Design Tokens (hybrid identity)
+
+   Identity = D3 (productivity SaaS) base · D2 (welcoming) humanization layer ·
+   D1 (premium minimal) refinement details.
+
+   Source of truth for color, type, spacing, radii, shadows, and motion.
+   Import once, then use the CSS custom properties — never raw hex.
+   ============================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ----------------------------------------------------------------------------
+   1. COLOR TOKENS — light mode (default)
+   ---------------------------------------------------------------------------- */
+:root {
+  /* ─── Brand: modern indigo (D3) ─── */
+  --brand-primary:        #A64B2A;
+  --brand-primary-hover:  #8F3F23;
+  --brand-primary-press:  #71321D;
+  --brand-primary-soft:   #F6E9E2;
+  --brand-primary-fg-on:  #FFFFFF;
+
+  /* ─── Productivity accent: mint (D3) ─── */
+  --brand-mint:           #5F8D6A;
+  --brand-mint-hover:     #4F7659;
+  --brand-mint-soft:      #EEF6EF;
+  --brand-mint-fg-on:     #17351F;
+
+  /* ─── Humanization accent: warm amber (D2) — sparingly, for community moments ─── */
+  --brand-warm:           #D79A48;
+  --brand-warm-hover:     #B8792E;
+  --brand-warm-soft:      #FBF1E2;
+  --brand-warm-fg-on:     #3A2410;
+  --brand-accent:         var(--brand-warm);
+  --brand-accent-hover:   var(--brand-warm-hover);
+  --brand-accent-soft:    var(--brand-warm-soft);
+
+  /* ─── Refinement accent: bronze (D1) — for premium/featured items ─── */
+  --brand-bronze:         #B79965;
+  --brand-bronze-soft:    #F5EFE2;
+
+  /* ─── Neutral ramp: cool slate, D1-refined ─── */
+  --neutral-0:   #FFFFFF;
+  --neutral-25:  #FFFDFC;
+  --neutral-50:  #FAF7F4;
+  --neutral-100: #F3EEE9;
+  --neutral-200: #E8DED6;
+  --neutral-300: #D5C5B9;
+  --neutral-400: #A99688;
+  --neutral-500: #74665C;
+  --neutral-600: #574940;
+  --neutral-700: #3E332D;
+  --neutral-800: #261F1B;
+  --neutral-900: #15110F;
+
+  /* ─── Semantic surfaces ─── */
+  --bg-canvas:    var(--neutral-50);
+  --bg-surface:   var(--neutral-0);
+  --bg-raised:    var(--neutral-0);
+  --bg-sunken:    var(--neutral-100);
+  --bg-hover:     var(--neutral-100);
+  --bg-active:    var(--neutral-200);
+
+  /* ─── Foreground ─── */
+  --fg-strong:    var(--neutral-900);
+  --fg-default:   var(--neutral-800);
+  --fg-muted:     var(--neutral-500);
+  --fg-subtle:    var(--neutral-400);
+  --fg-on-brand:  #FFFFFF;
+
+  /* ─── Borders (hairline-first, D1 refinement) ─── */
+  --border-subtle:  var(--neutral-200);
+  --border-default: var(--neutral-300);
+  --border-strong:  var(--neutral-400);
+  --border-focus:   rgba(166, 75, 42, 0.34);
+
+  /* ─── Semantic states ─── */
+  --success:      var(--brand-mint);
+  --success-soft: var(--brand-mint-soft);
+  --success-fg-on:#FFFFFF;
+
+  --warning:      var(--brand-warm-hover);
+  --warning-soft: var(--brand-warm-soft);
+  --warning-fg-on:#3F2A06;
+
+  --danger:       #E03E3E;
+  --danger-soft:  #FCE7E7;
+  --danger-fg-on: #FFFFFF;
+
+  --info:         var(--brand-primary);
+  --info-soft:    var(--brand-primary-soft);
+
+  /* ─── Ministry / category tags (deterministic, balanced) ─── */
+  --tag-louvor:   #8E5C9A;  --tag-louvor-soft:   #F4ECF6;
+  --tag-ensino:   #4F8390;  --tag-ensino-soft:   #E9F3F5;
+  --tag-kids:     #B65B7A;  --tag-kids-soft:     #F8EAF0;
+  --tag-jovens:   #5F8D6A;  --tag-jovens-soft:   #EEF6EF;
+  --tag-recepcao: #B8792E;  --tag-recepcao-soft: #FBF1E2;
+  --tag-midia:    #6C6F93;  --tag-midia-soft:    #EEEFF6;
+
+  /* ─── Shadows: refined two-layer, D1-style ─── */
+  --shadow-xs:  0 1px 0 rgba(10, 11, 20, 0.04);
+  --shadow-sm:  0 1px 2px rgba(10, 11, 20, 0.05), 0 1px 3px rgba(10, 11, 20, 0.04);
+  --shadow-md:  0 4px 12px -2px rgba(10, 11, 20, 0.08), 0 2px 4px rgba(10, 11, 20, 0.04);
+  --shadow-lg:  0 8px 24px -8px rgba(10, 11, 20, 0.16), 0 2px 6px rgba(10, 11, 20, 0.06);
+  --shadow-xl:  0 24px 48px -16px rgba(10, 11, 20, 0.22), 0 8px 16px -8px rgba(10, 11, 20, 0.08);
+  --shadow-focus: 0 0 0 3px var(--border-focus);
+  --shadow-brand: 0 4px 16px -2px rgba(166, 75, 42, 0.26);
+
+  /* ─── Scrim ─── */
+  --scrim: rgba(10, 11, 20, 0.45);
+}
+
+/* ----------------------------------------------------------------------------
+   2. COLOR TOKENS — dark mode
+   ---------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  --brand-primary-soft:   rgba(166, 75, 42, 0.22);
+  --brand-mint-soft:      rgba(95, 141, 106, 0.20);
+  --brand-warm-soft:      rgba(215, 154, 72, 0.20);
+
+  --bg-canvas:    var(--neutral-900);
+  --bg-surface:   #211A16;
+  --bg-raised:    #2A211C;
+  --bg-sunken:    #191310;
+  --bg-hover:     rgba(255, 255, 255, 0.04);
+  --bg-active:    rgba(255, 255, 255, 0.08);
+
+  --fg-strong:    #F5F6FA;
+  --fg-default:   #DDDFE8;
+  --fg-muted:     #8C8FA0;
+  --fg-subtle:    #5B5F70;
+
+  --border-subtle:  rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong:  rgba(255, 255, 255, 0.16);
+
+  --success-soft: rgba(16, 185, 129, 0.18);
+  --warning-soft: rgba(245, 158, 11, 0.18);
+  --danger-soft:  rgba(224, 62, 62, 0.20);
+
+  --tag-louvor-soft:   rgba(124, 58, 237, 0.20);
+  --tag-ensino-soft:   rgba(8, 145, 178, 0.20);
+  --tag-kids-soft:     rgba(219, 39, 119, 0.20);
+  --tag-jovens-soft:   rgba(16, 185, 129, 0.20);
+  --tag-recepcao-soft: rgba(217, 119, 6, 0.20);
+  --tag-midia-soft:    rgba(99, 102, 241, 0.20);
+
+  --shadow-xs:  0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-lg:  0 12px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-xl:  0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  --scrim: rgba(0, 0, 0, 0.6);
+}
+
+/* ----------------------------------------------------------------------------
+   3. TYPOGRAPHY — Manrope (productivity) + JetBrains Mono (data/code)
+   ---------------------------------------------------------------------------- */
+:root {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --fs-2xs:   11px;
+  --fs-xs:    12px;
+  --fs-sm:    13px;
+  --fs-base:  14px;
+  --fs-md:    15px;
+  --fs-lg:    17px;
+  --fs-xl:    20px;
+  --fs-2xl:   24px;
+  --fs-3xl:   30px;
+  --fs-4xl:   38px;
+  --fs-5xl:   48px;
+  --fs-6xl:   64px;
+
+  --lh-tight:  1.15;
+  --lh-snug:   1.3;
+  --lh-normal: 1.5;
+  --lh-loose:  1.65;
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-extra:    800;
+
+  --ls-tight:   -0.028em;
+  --ls-snug:    -0.018em;
+  --ls-normal:  0;
+  --ls-wide:    0.04em;
+  --ls-eyebrow: 0.08em;
+}
+
+/* ----------------------------------------------------------------------------
+   4. SPACING & SIZING
+   ---------------------------------------------------------------------------- */
+:root {
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-14: 56px;
+  --space-20: 80px;
+
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 60px;
+  --topbar-h: 56px;
+  --bottomnav-h: 64px;
+  --content-max: 1280px;
+
+  --control-h-sm: 28px;
+  --control-h-md: 36px;
+  --control-h-lg: 44px;
+  --avatar-xs: 20px;
+  --avatar-sm: 28px;
+  --avatar-md: 36px;
+  --avatar-lg: 48px;
+  --avatar-xl: 80px;
+}
+
+/* ----------------------------------------------------------------------------
+   5. RADII — D3 medium with D1 refinement (slightly tighter than original)
+   ---------------------------------------------------------------------------- */
+:root {
+  --radius-xs:  4px;
+  --radius-sm:  6px;
+  --radius-md:  8px;    /* Inputs, buttons — slightly tighter for premium feel */
+  --radius-lg:  12px;   /* Cards, modals */
+  --radius-xl:  16px;
+  --radius-2xl: 20px;
+  --radius-pill: 999px;
+}
+
+/* ----------------------------------------------------------------------------
+   6. MOTION — D1's premium ease, slightly more breathing room (D2 warmth)
+   ---------------------------------------------------------------------------- */
+:root {
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:    cubic-bezier(0.4, 0, 1, 1);
+  --ease-inout: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:cubic-bezier(0.34, 1.3, 0.64, 1);
+
+  --dur-instant: 80ms;
+  --dur-fast:    120ms;
+  --dur-base:    200ms;
+  --dur-slow:    280ms;
+  --dur-slower:  400ms;
+}
+
+/* ----------------------------------------------------------------------------
+   7. Z-INDEX
+   ---------------------------------------------------------------------------- */
+:root {
+  --z-base:       1;
+  --z-sticky:     10;
+  --z-overlay:    100;
+  --z-dropdown:   200;
+  --z-modal:      300;
+  --z-toast:      400;
+  --z-tooltip:    500;
+}
+
+/* ----------------------------------------------------------------------------
+   8. SEMANTIC TYPE STYLES
+   ---------------------------------------------------------------------------- */
+.t-display {
+  font-family: var(--font-sans);
+  font-size: var(--fs-5xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  font-weight: var(--fw-bold);
+  color: var(--fg-strong);
+}
+.t-h1 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  font-weight: var(--fw-bold);
+  color: var(--fg-strong);
+}
+.t-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-snug);
+  font-weight: var(--fw-bold);
+  color: var(--fg-strong);
+}
+.t-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-strong);
+}
+.t-h4 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+  color: var(--fg-strong);
+}
+.t-body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--fg-default);
+}
+.t-body-lg {
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--fg-default);
+}
+.t-caption {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--fg-muted);
+}
+.t-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-2xs);
+  line-height: 1.2;
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-feature-settings: 'tnum' 1;
+  color: var(--fg-default);
+}
+.t-numeric {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------------
+   9. RESET & GLOBAL ELEMENT STYLES
+   ---------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--fg-default);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1 { font: var(--fw-bold) var(--fs-3xl)/var(--lh-tight) var(--font-sans); letter-spacing: var(--ls-tight); color: var(--fg-strong); margin: 0; }
+h2 { font: var(--fw-bold) var(--fs-2xl)/var(--lh-snug) var(--font-sans); letter-spacing: var(--ls-snug); color: var(--fg-strong); margin: 0; }
+h3 { font: var(--fw-semibold) var(--fs-xl)/var(--lh-snug)  var(--font-sans); color: var(--fg-strong); margin: 0; }
+h4 { font: var(--fw-semibold) var(--fs-lg)/var(--lh-snug)  var(--font-sans); color: var(--fg-strong); margin: 0; }
+p  { margin: 0; }
+code, pre, kbd, samp { font-family: var(--font-mono); }
+button { font-family: inherit; }
+a { color: var(--brand-primary); text-decoration: none; }
+a:hover { color: var(--brand-primary-hover); }
+
+::selection { background: var(--brand-primary-soft); color: var(--fg-strong); }
+
+/* Animations */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50%      { opacity: 1;   transform: translateY(-2px); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideDown {
+  from { transform: translateY(-12px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,36 @@
+/* Shared shell for preview cards.
+   Each card sets its own height via the wrapping <body> sizing; this file
+   just normalizes margins, font loading, and provides utility classes. */
+
+@import url('../colors_and_type.css');
+
+html, body {
+  background: var(--bg-canvas);
+  color: var(--fg-default);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+}
+body {
+  padding: 20px 24px;
+  display: block;
+}
+.card-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label {
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+.muted { color: var(--fg-muted); }
+.mono { font-family: var(--font-mono); font-size: 11px; }

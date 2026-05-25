@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiChurch · App mobile</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link rel="stylesheet" href="../ui_kits/library/library.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    body {
+      font-family: var(--font-display);
+      color: var(--fg-default);
+      background:
+        radial-gradient(ellipse 800px 600px at 18% 14%, rgba(79,70,229,0.08), transparent 60%),
+        radial-gradient(ellipse 600px 500px at 86% 88%, rgba(16,185,129,0.06), transparent 60%),
+        var(--bg-canvas);
+      display: grid;
+      grid-template-columns: 1fr minmax(420px, 460px) 1fr;
+      grid-template-rows: 1fr;
+      gap: 0;
+      align-items: center;
+    }
+    @media (max-width: 1100px) {
+      body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding: 16px; }
+      .info-left, .info-right { display: none; }
+    }
+
+    /* Left info panel ------------------------------------------------- */
+    .info-left {
+      padding: 40px 32px;
+      max-width: 420px;
+      justify-self: end;
+      color: var(--fg-default);
+    }
+    .info-left .eyebrow {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--brand-primary);
+      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .info-left .eyebrow .pulse {
+      width: 7px; height: 7px; background: var(--brand-mint); border-radius: 999px;
+      box-shadow: 0 0 0 0 rgba(16,185,129,0.5);
+      animation: pulse 1.8s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.45); }
+      80%  { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+    .info-left h1 {
+      margin: 14px 0 12px;
+      font-size: 32px; font-weight: 700;
+      letter-spacing: -0.024em;
+      color: var(--fg-strong);
+      line-height: 1.15;
+    }
+    .info-left p {
+      font-size: 14.5px; line-height: 1.55;
+      color: var(--fg-muted);
+      margin: 0;
+    }
+
+    .step-list {
+      margin-top: 32px;
+      display: flex; flex-direction: column;
+      gap: 14px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary-press);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12.5px;
+      font-family: var(--font-mono);
+    }
+    .step-body {
+      font-size: 13.5px; color: var(--fg-default);
+      line-height: 1.5;
+    }
+    .step-body strong { color: var(--fg-strong); font-weight: 600; }
+
+    /* Phone stage ----------------------------------------------------- */
+    .phone-stage {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      height: 100%;
+      padding: 16px;
+    }
+    #root { display: contents; }
+
+    /* Right info panel ----------------------------------------------- */
+    .info-right {
+      padding: 40px 32px;
+      max-width: 380px;
+      justify-self: start;
+    }
+    .tip-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .tip-card .label {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--fg-muted);
+    }
+    .tip-card h3 {
+      margin: 4px 0 8px;
+      font-size: 16px; font-weight: 700;
+      letter-spacing: -0.012em;
+      color: var(--fg-strong);
+    }
+    .tip-card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--fg-default); }
+    .tip-card .kbd-line {
+      margin-top: 14px;
+      font-size: 11.5px; color: var(--fg-muted);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .tip-card .kbd-line kbd {
+      font-family: var(--font-mono);
+      background: var(--bg-sunken);
+      border: 1px solid var(--border-default);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 11px; color: var(--fg-default); font-weight: 600;
+    }
+
+    .flow-chips {
+      margin-top: 20px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      font-size: 12.5px; color: var(--fg-default);
+      font-weight: 500;
+    }
+    .chip .dot { width: 6px; height: 6px; border-radius: 999px; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <aside class="info-left">
+    <div class="eyebrow"><span class="pulse"></span>Protótipo interativo</div>
+    <h1>O voluntário <br/>na palma da mão.</h1>
+    <p>
+      O mesmo sistema do líder, redesenhado pra um único usuário:
+      <strong>você</strong>. Toque, deslize, navegue — tudo funciona aqui mesmo.
+    </p>
+
+    <div class="step-list">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">Toque em <strong>uma escala</strong> na home pra abrir o detalhe.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">Use <strong>Confirmar</strong> ou <strong>Recusar</strong> — a bottom-sheet aparece.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">Vá em <strong>Comunicação</strong> pra ver os canais por ministério.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">No canal, segure uma mensagem pra reagir com emoji.</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="phone-stage">
+    <div id="root"></div>
+  </main>
+
+  <aside class="info-right">
+    <div class="tip-card">
+      <div class="label">Dica do apresentador</div>
+      <h3>Fluxo recomendado pra demo</h3>
+      <p>
+        Comece na home → confirme uma escala → mostre o conflito de horário → abra
+        um canal e reaja. Em ~90 segundos cobre as funções principais.
+      </p>
+      <div class="kbd-line">Pressione <kbd>→</kbd> pra avançar pra próxima cena</div>
+    </div>
+
+    <div class="flow-chips">
+      <span class="chip"><span class="dot" style="background:#10B981"></span>Confirmar presença</span>
+      <span class="chip"><span class="dot" style="background:#F59E0B"></span>Resolver conflito</span>
+      <span class="chip"><span class="dot" style="background:#4F46E5"></span>Conversar no ministério</span>
+      <span class="chip"><span class="dot" style="background:#DB2777"></span>Reagir com emoji</span>
+    </div>
+  </aside>
+
+  <!-- Dependencies — same chain as ui_kits/mobile/index.html, MINUS MobileApp.jsx -->
+  <script type="text/babel" src="../ui_kits/web_app/data.jsx"></script>
+  <script type="text/babel" src="../ui_kits/web_app/design-canvas.jsx"></script>
+
+  <script type="text/babel" src="../ui_kits/mobile/ios-frame.jsx"></script>
+  <script type="text/babel" src="../ui_kits/mobile/mobile-components.jsx"></script>
+  <script type="text/babel" src="../ui_kits/mobile/MobileHome.jsx"></script>
+  <script type="text/babel" src="../ui_kits/mobile/MobileSchedules.jsx"></script>
+  <script type="text/babel" src="../ui_kits/mobile/MobileCommunication.jsx"></script>
+  <script type="text/babel" src="../ui_kits/mobile/MobileMembers.jsx"></script>
+  <script type="text/babel" src="../ui_kits/mobile/InteractivePhone.jsx"></script>
+
+  <script type="text/babel">
+    // Forward ←/→ to the orchestrator so the apresentador can navigate scenes
+    // without losing the keyboard to the iframe.
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight') window.parent.postMessage({ type: 'demo:next' }, '*');
+      if (e.key === 'ArrowLeft')  window.parent.postMessage({ type: 'demo:prev' }, '*');
+    });
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<InteractivePhone />);
+  </script>
+</body>
+</html>

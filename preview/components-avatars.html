@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Avatars</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .row { display: flex; gap: 14px; align-items: center; }
+  .av { border-radius: 999px; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 600; font-family: 'Manrope'; }
+  .xs { width: 20px; height: 20px; font-size: 9px; }
+  .sm { width: 28px; height: 28px; font-size: 11px; }
+  .md { width: 36px; height: 36px; font-size: 13px; }
+  .lg { width: 48px; height: 48px; font-size: 16px; }
+  .xl { width: 64px; height: 64px; font-size: 22px; }
+  .stack { display: flex; }
+  .stack .av { box-shadow: 0 0 0 2px #fff; margin-left: -8px; }
+  .stack .av:first-child { margin-left: 0; }
+  .more { background: #EFF1F6!important; color: #4F5668!important; font-size: 11px!important; }
+  .status-wrap { position: relative; display: inline-block; }
+  .status-dot { position: absolute; right: -1px; bottom: -1px; width: 12px; height: 12px;
+    border-radius: 999px; box-shadow: 0 0 0 2px #fff; }
+</style></head><body>
+<div class="row">
+  <div class="av xs" style="background:#7C3AED">LA</div>
+  <div class="av sm" style="background:#0891B2">JM</div>
+  <div class="av md" style="background:#16A364">MC</div>
+  <div class="av lg" style="background:#DB2777">PR</div>
+  <div class="av xl" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">DC</div>
+  <div class="status-wrap">
+    <div class="av lg" style="background:#D97706">RF</div>
+    <span class="status-dot" style="background:#16A364"></span>
+  </div>
+</div>
+<div class="row">
+  <div class="stack">
+    <div class="av md" style="background:#4F46E5">LA</div>
+    <div class="av md" style="background:#16A364">JM</div>
+    <div class="av md" style="background:#D97706">MC</div>
+    <div class="av md" style="background:#DB2777">PR</div>
+    <div class="av md more">+8</div>
+  </div>
+  <span style="font-size:13px;color:var(--fg-muted);">12 confirmados na escala</span>
+</div>
+</body></html>

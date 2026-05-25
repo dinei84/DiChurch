@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Mono & numeric</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 20px 24px; display: flex; gap: 32px; align-items: stretch; }
+  .col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .col h3 { font-size: 11px; font-weight: 600; letter-spacing:0.08em; text-transform:uppercase; color: var(--fg-muted); margin-bottom: 4px;}
+  .mono-row { font-family: var(--font-mono); font-feature-settings: 'tnum' 1; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 4px 0; border-bottom: 1px dashed var(--border-subtle); }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg-strong); font-weight: 600; }
+</style></head><body>
+<div class="col">
+  <h3>JetBrains Mono · 13/500</h3>
+  <div class="mono-row">id_mem_4f8a92b1</div>
+  <div class="mono-row">2026-05-13 19:30:00</div>
+  <div class="mono-row">+55 (11) 98765-4321</div>
+  <div class="mono-row">0123456789</div>
+</div>
+<div class="col">
+  <h3>Plus Jakarta · tabular nums</h3>
+  <table>
+    <tr><td>Ofertas</td><td>R$ 12.480,00</td></tr>
+    <tr><td>Despesas</td><td>R$ 4.215,90</td></tr>
+    <tr><td>Saldo</td><td>R$ 8.264,10</td></tr>
+  </table>
+</div>
+</body></html>

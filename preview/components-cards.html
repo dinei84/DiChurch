@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cards</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 22px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 16px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.04);
+    border: 1px solid rgba(15,23,42,0.04);
+  }
+  .stat .label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6E7689; margin-bottom: 6px; }
+  .stat .value { font-size: 28px; font-weight: 700; color: #0B1020; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stat .delta { font-size: 12px; font-weight: 600; color: #16A364; margin-left: 8px; }
+  .event .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #F59E0B; margin-bottom: 4px; }
+  .event .title { font-size: 15px; font-weight: 600; color: #0B1020; margin-bottom: 6px; }
+  .event .meta { font-size: 12px; color: #6E7689; display: flex; gap: 12px; }
+  .event .meta svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 1.8; fill: none; vertical-align: -2px; margin-right: 3px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .av { width: 32px; height: 32px; border-radius: 999px; background: #4F46E5; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px; }
+</style></head><body>
+<div class="card stat">
+  <div class="label">Membros ativos</div>
+  <div class="value">142<span class="delta">+8 este mês</span></div>
+</div>
+<div class="card event">
+  <div class="eyebrow">Domingo · 19h</div>
+  <div class="title">Culto da família</div>
+  <div class="meta">
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>19:00 – 21:00</span>
+    <span><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Salão principal</span>
+  </div>
+</div>
+<div class="card row">
+  <div class="av">LA</div>
+  <div style="flex:1;min-width:0;">
+    <div style="font-size:13px;font-weight:600;color:#0B1020;">Lucas Almeida</div>
+    <div style="font-size:12px;color:#6E7689;">Louvor · Confirmado</div>
+  </div>
+  <span style="background:#E4F6EC;color:#0A6940;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;">✓</span>
+</div>
+<div class="card" style="background:linear-gradient(135deg,#4F46E5,#818CF8);color:#fff;border:none;">
+  <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;margin-bottom:6px;">Esta semana</div>
+  <div style="font-size:22px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;">3 escalas confirmadas, 1 aguardando resposta.</div>
+</div>
+</body></html>

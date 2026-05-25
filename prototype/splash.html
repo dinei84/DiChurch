@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiChurch · Capa</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    body {
+      background:
+        radial-gradient(ellipse 1200px 800px at 78% 18%, rgba(79,70,229,0.16), transparent 60%),
+        radial-gradient(ellipse 900px 600px at 12% 86%, rgba(16,185,129,0.10), transparent 60%),
+        linear-gradient(180deg, #F7F8FB 0%, #ECEFF6 100%);
+      font-family: var(--font-display);
+      color: var(--fg-strong);
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    /* Slow drifting gradient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.55;
+      animation: drift 18s ease-in-out infinite;
+    }
+    .orb-a { width: 540px; height: 540px; background: #818CF8; top: -120px; right: -100px; }
+    .orb-b { width: 420px; height: 420px; background: #6EE7B7; bottom: -120px; left: -80px; animation-delay: -6s; }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50%      { transform: translate(40px, -30px) scale(1.06); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 56px 24px;
+      min-height: 0;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 1; animation: rise 700ms 200ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+    }
+    .eyebrow .pulse {
+      width: 7px; height: 7px;
+      background: var(--brand-mint);
+      border-radius: 999px;
+      box-shadow: 0 0 0 0 rgba(16,185,129,0.45);
+      animation: pulse 1.8s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.45); }
+      80%  { box-shadow: 0 0 0 12px rgba(16,185,129,0); }
+      100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .brand-mark {
+      margin-top: 24px;
+      width: 88px; height: 88px;
+      flex-shrink: 0;
+      opacity: 1; animation: rise-scale 800ms 360ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+    }
+    @keyframes rise-scale { from { opacity: 0; transform: scale(0.92) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+    .brand-wordmark {
+      margin-top: 22px;
+      font-size: clamp(48px, 9vw, 120px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      background: linear-gradient(180deg, #0A0B14 0%, #1B1F2E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      opacity: 1; animation: rise 900ms 520ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+    }
+    .brand-wordmark .spark {
+      -webkit-text-fill-color: var(--brand-primary);
+      color: var(--brand-primary);
+    }
+
+    .tagline {
+      margin-top: 18px;
+      font-size: clamp(16px, 2vw, 22px);
+      color: var(--fg-muted);
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      text-align: center;
+      max-width: 640px;
+      opacity: 1; animation: rise 800ms 720ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+    }
+    .tagline strong { color: var(--fg-strong); font-weight: 600; }
+
+    /* CTA */
+    .cta-wrap {
+      margin-top: 48px;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      opacity: 1; animation: rise 800ms 1000ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+    }
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 24px 16px 28px;
+      background: var(--brand-primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px; font-weight: 600;
+      letter-spacing: -0.005em;
+      cursor: pointer;
+      box-shadow: 0 12px 32px -8px rgba(79,70,229,0.45), 0 2px 6px rgba(79,70,229,0.2);
+      transition: transform 160ms cubic-bezier(0.2,0.8,0.2,1), box-shadow 160ms ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -10px rgba(79,70,229,0.5), 0 4px 10px rgba(79,70,229,0.25); }
+    .cta:active { transform: translateY(0); }
+    .cta svg { width: 18px; height: 18px; }
+    .kbd-hint {
+      font-size: 12px; color: var(--fg-muted);
+    }
+    .kbd-hint kbd {
+      font-family: var(--font-mono);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--border-default);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 11px;
+      color: var(--fg-default);
+      font-weight: 600;
+      box-shadow: 0 1px 0 rgba(15,23,42,0.04);
+      margin: 0 2px;
+    }
+
+    /* Footer manifest row */
+    .footer {
+      padding: 24px 32px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid rgba(15,23,42,0.06);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.4);
+      font-size: 12px;
+      color: var(--fg-muted);
+      opacity: 0;
+      animation: rise 800ms 1200ms cubic-bezier(0.2,0.8,0.2,1) forwards;
+    }
+    .footer .pill-list {
+      display: flex; align-items: center; gap: 6px;
+      flex-wrap: wrap;
+    }
+    .footer .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--fg-default);
+      font-weight: 500;
+      font-size: 11.5px;
+    }
+    .footer .pill .dot { width: 5px; height: 5px; border-radius: 999px; }
+    .footer .meta { font-family: var(--font-mono); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <div class="stage">
+    <div class="eyebrow"><span class="pulse"></span>Apresentação ao vivo</div>
+
+    <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-label="DiChurch glyph">
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="#4F46E5"/>
+      <path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="35" cy="14" r="3" fill="#10B981"/>
+    </svg>
+
+    <h1 class="brand-wordmark">Di<span class="spark">Church</span></h1>
+
+    <p class="tagline">
+      Organização que <strong>acolhe</strong>. O sistema completo pra rodar sua igreja —
+      membros, escalas, eventos, comunicação e finanças, no mesmo lugar.
+    </p>
+
+    <div class="cta-wrap">
+      <button class="cta" id="cta-begin">
+        Começar a demonstração
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+      <div class="kbd-hint">ou pressione <kbd>→</kbd> a qualquer momento</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="pill-list">
+      <span class="pill"><span class="dot" style="background:#4F46E5"></span>Painel web</span>
+      <span class="pill"><span class="dot" style="background:#10B981"></span>App do voluntário</span>
+      <span class="pill"><span class="dot" style="background:#F59E0B"></span>Comunidade</span>
+    </div>
+    <div class="meta">v 1.0 · maio · 2026</div>
+  </footer>
+
+  <script>
+    document.getElementById('cta-begin').addEventListener('click', () => {
+      window.parent.postMessage({ type: 'demo:next' }, '*');
+    });
+    // Allow Enter / Space to advance from the splash too
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') window.parent.postMessage({ type: 'demo:next' }, '*');
+    });
+  </script>
+</body>
+</html>

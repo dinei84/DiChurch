@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Shadows</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 28px 24px; display: flex; gap: 22px; align-items: center; }
+  .item { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .box { width: 88px; height: 72px; background: #fff; border-radius: 12px; }
+  .lbl { font-size: 11px; font-weight: 600; color: var(--fg-strong); }
+  .meta { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
+  .s-xs { box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  .s-sm { box-shadow: 0 1px 2px rgba(15,23,42,0.05), 0 1px 3px rgba(15,23,42,0.04); }
+  .s-md { box-shadow: 0 4px 12px -2px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04); }
+  .s-lg { box-shadow: 0 8px 24px -8px rgba(15,23,42,0.16), 0 2px 6px rgba(15,23,42,0.06); }
+  .s-xl { box-shadow: 0 24px 48px -16px rgba(15,23,42,0.22), 0 8px 16px -8px rgba(15,23,42,0.08); }
+  .s-focus { box-shadow: 0 0 0 3px rgba(59,107,245,0.4); }
+</style></head><body>
+<div class="item"><div class="box s-xs"></div><span class="lbl">xs</span><span class="meta">resting card</span></div>
+<div class="item"><div class="box s-sm"></div><span class="lbl">sm</span><span class="meta">hover card</span></div>
+<div class="item"><div class="box s-md"></div><span class="lbl">md</span><span class="meta">popover</span></div>
+<div class="item"><div class="box s-lg"></div><span class="lbl">lg</span><span class="meta">menu / modal</span></div>
+<div class="item"><div class="box s-xl"></div><span class="lbl">xl</span><span class="meta">dialog</span></div>
+<div class="item"><div class="box s-focus"></div><span class="lbl">focus</span><span class="meta">a11y ring</span></div>
+</body></html>

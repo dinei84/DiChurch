@@ -1,0 +1,33 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Tabs &amp; nav</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .tabs {
+    display: flex; gap: 4px; padding: 4px; background: #F7F8FB;
+    border-radius: 12px; width: fit-content;
+  }
+  .tab { padding: 7px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 600; color: #4F5668; cursor: pointer; }
+  .tab.active { background: #fff; color: #0B1020; box-shadow: 0 1px 2px rgba(15,23,42,0.06); }
+
+  .underline-tabs { display: flex; gap: 24px; border-bottom: 1px solid #E3E6EE; }
+  .ul-tab { padding: 10px 0; font-size: 13px; font-weight: 600; color: #6E7689; position: relative; cursor: pointer; }
+  .ul-tab.active { color: #0B1020; }
+  .ul-tab.active::after { content:''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #4F46E5; border-radius: 2px 2px 0 0; }
+  .ul-tab .count { display: inline-block; background: #EFF1F6; padding: 1px 6px; border-radius: 999px; font-size: 11px; margin-left: 4px; color: #4F5668; }
+  .ul-tab.active .count { background: #EAF0FE; color: #3730A3; }
+</style></head><body>
+
+<div class="tabs">
+  <div class="tab active">Visão geral</div>
+  <div class="tab">Calendário</div>
+  <div class="tab">Lista</div>
+</div>
+
+<div class="underline-tabs">
+  <div class="ul-tab active">Membros <span class="count">142</span></div>
+  <div class="ul-tab">Visitantes <span class="count">8</span></div>
+  <div class="ul-tab">Inativos <span class="count">23</span></div>
+  <div class="ul-tab">Aniversariantes</div>
+</div>
+
+</body></html>

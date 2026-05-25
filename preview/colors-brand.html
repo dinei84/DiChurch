@@ -1,0 +1,42 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Brand colors</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .sw {
+    border-radius: 12px; padding: 12px; height: 96px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border: 1px solid var(--border-subtle);
+  }
+  .sw .name { font-size: 12px; font-weight: 700; }
+  .sw .hex  { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.8; }
+  .light-text { color: #fff; }
+  .dark-text  { color: #0A0B14; }
+</style></head><body>
+<div class="grid">
+  <div class="sw light-text" style="background:#4F46E5">
+    <div class="name">Primary · indigo</div><div class="hex">#4F46E5</div>
+  </div>
+  <div class="sw light-text" style="background:#4338CA">
+    <div class="name">Primary hover</div><div class="hex">#4338CA</div>
+  </div>
+  <div class="sw light-text" style="background:#3730A3">
+    <div class="name">Primary press</div><div class="hex">#3730A3</div>
+  </div>
+  <div class="sw dark-text" style="background:#EEF0FE">
+    <div class="name">Primary soft</div><div class="hex">#EEF0FE</div>
+  </div>
+  <div class="sw light-text" style="background:#10B981">
+    <div class="name">Accent · mint</div><div class="hex">#10B981</div>
+  </div>
+  <div class="sw dark-text" style="background:#ECFDF5">
+    <div class="name">Mint soft</div><div class="hex">#ECFDF5</div>
+  </div>
+  <div class="sw light-text" style="background:#F59E0B">
+    <div class="name">Warm · amber</div><div class="hex">#F59E0B</div>
+  </div>
+  <div class="sw dark-text" style="background:#FEF6E0">
+    <div class="name">Amber soft</div><div class="hex">#FEF6E0</div>
+  </div>
+</div>
+</body></html>

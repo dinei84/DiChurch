@@ -1,0 +1,22 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Dark mode surfaces</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  html, body { background:#0B1020; color:#F4F6FB; }
+  body { padding: 18px 20px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .pane {
+    border-radius: 12px; padding: 14px 14px 12px;
+    border: 1px solid rgba(255,255,255,0.08); height: 110px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .name { font-size: 12px; font-weight: 600; color: #F4F6FB; }
+  .hex { font-family: var(--font-mono); font-size: 10px; color: #8C94A8; }
+</style></head><body>
+<div class="grid">
+  <div class="pane" style="background:#0B1020"><span class="name">Canvas</span><span class="hex">#0B1020 · canvas</span></div>
+  <div class="pane" style="background:#0F1424"><span class="name">Sunken</span><span class="hex">#0F1424 · input bg</span></div>
+  <div class="pane" style="background:#131829"><span class="name">Surface</span><span class="hex">#131829 · card</span></div>
+  <div class="pane" style="background:#1A2034"><span class="name">Raised</span><span class="hex">#1A2034 · menu</span></div>
+  <div class="pane" style="background:#262C45"><span class="name">Hover</span><span class="hex">#262C45 · hover</span></div>
+</div>
+</body></html>

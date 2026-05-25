@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiChurch · Identidade visual oficial</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { background: var(--neutral-25); color: var(--fg-default); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: var(--space-14) var(--space-8) var(--space-20); }
+    section { scroll-margin-top: 32px; padding: var(--space-14) 0; border-bottom: 1px solid var(--border-subtle); }
+    section:last-of-type { border-bottom: none; }
+    .eyebrow { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--brand-primary); margin-bottom: var(--space-3); }
+    .lede { font-size: var(--fs-lg); line-height: var(--lh-normal); color: var(--fg-muted); max-width: 720px; margin-top: var(--space-3); font-weight: 500; }
+    .section-title { font-size: var(--fs-4xl); letter-spacing: -0.032em; font-weight: 700; line-height: 1.05; }
+
+    /* Cover */
+    .cover { padding: var(--space-20) var(--space-10) var(--space-14); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-2xl); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+    .cover::before { content: ''; position: absolute; top: -160px; right: -160px; width: 480px; height: 480px; background: radial-gradient(circle, rgba(79,70,229,0.10) 0%, transparent 60%); pointer-events: none; }
+    .cover::after { content: ''; position: absolute; bottom: -120px; left: -100px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(245,158,11,0.08) 0%, transparent 60%); pointer-events: none; }
+    .cover-meta { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted); position: relative; }
+    .cover-meta .dot { display: inline-block; width: 6px; height: 6px; background: var(--success); border-radius: 999px; margin-right: 6px; }
+    .cover-logo { display: flex; align-items: center; gap: var(--space-5); margin: var(--space-14) 0 var(--space-10); position: relative; }
+    .cover-title { font-size: 88px; line-height: 0.95; letter-spacing: -0.04em; font-weight: 800; color: var(--fg-strong); margin-bottom: var(--space-6); max-width: 900px; position: relative; }
+    .cover-tagline { font-size: var(--fs-xl); line-height: var(--lh-snug); color: var(--fg-muted); max-width: 640px; font-weight: 500; position: relative; }
+    .cover-footer { margin-top: var(--space-14); padding-top: var(--space-6); border-top: 1px solid var(--border-subtle); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); position: relative; }
+    .cover-footer dt { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-muted); margin-bottom: 4px; }
+    .cover-footer dd { font-size: var(--fs-sm); font-weight: 600; color: var(--fg-strong); margin: 0; }
+    .cover-footer dd.mono { font-family: var(--font-mono); font-weight: 500; }
+
+    /* Manifesto */
+    .manifest { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-10); margin-top: var(--space-10); }
+    .manifest-card { padding: var(--space-8); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); }
+    .manifest-card h3 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.018em; }
+    .manifest-card .quote { font-family: var(--font-sans); font-size: var(--fs-lg); font-weight: 500; line-height: 1.45; color: var(--fg-strong); letter-spacing: -0.012em; }
+    .manifest-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-top: var(--space-6); }
+    .manifest-pillars > div { padding: var(--space-4); background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+    .manifest-pillars .label { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-muted); margin-bottom: 4px; }
+    .manifest-pillars .value { font-size: var(--fs-sm); font-weight: 600; color: var(--fg-strong); line-height: 1.4; }
+
+    /* Logo */
+    .logo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
+    .logo-tile { aspect-ratio: 1/1; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 1px solid var(--border-subtle); }
+    .logo-tile-bg-light { background: var(--bg-surface); }
+    .logo-tile-bg-dark  { background: var(--neutral-900); }
+    .logo-tile-bg-brand { background: var(--brand-primary); }
+    .logo-tile-bg-soft  { background: var(--brand-primary-soft); }
+    .logo-tile-label { position: absolute; bottom: 12px; left: 14px; font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); letter-spacing: 0.04em; }
+    .logo-tile-bg-dark .logo-tile-label  { color: rgba(255,255,255,0.45); }
+    .logo-tile-bg-brand .logo-tile-label { color: rgba(255,255,255,0.65); }
+
+    .construction { margin-top: var(--space-10); padding: var(--space-8); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); display: grid; grid-template-columns: 320px 1fr; gap: var(--space-10); align-items: center; }
+    .construction-grid { position: relative; width: 256px; height: 256px; background: linear-gradient(to right, var(--border-subtle) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px) 0 0 / 32px 32px; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+    .construction-grid > svg { position: absolute; top: 32px; left: 32px; }
+    .construction-grid::after { content: ''; position: absolute; inset: 32px; border: 1px dashed rgba(79,70,229,0.35); border-radius: 8px; pointer-events: none; }
+    .construction-specs { margin-top: var(--space-5); display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+    .construction-specs .row { display: flex; justify-content: space-between; padding: 8px 12px; background: var(--bg-canvas); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: var(--fs-xs); }
+    .construction-specs .row span:first-child { color: var(--fg-muted); }
+    .construction-specs .row span:last-child  { color: var(--fg-strong); font-weight: 600; }
+
+    .donts { margin-top: var(--space-10); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+    .dont { padding: var(--space-5); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+    .dont-art { aspect-ratio: 1/1; background: var(--bg-canvas); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: var(--space-3); position: relative; }
+    .dont-tag { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--danger); margin-bottom: 4px; }
+    .dont-body { font-size: var(--fs-xs); color: var(--fg-muted); line-height: 1.4; }
+
+    /* Color */
+    .palette { margin-top: var(--space-8); display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: var(--space-5); }
+    .palette-block { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: var(--space-6); }
+    .palette-block h3 { font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.012em; margin-bottom: var(--space-4); }
+    .palette-block .meta { font-size: var(--fs-xs); color: var(--fg-muted); margin-bottom: var(--space-4); line-height: 1.5; }
+    .swatch-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: var(--space-2); }
+    .swatch { aspect-ratio: 1/1.1; border-radius: var(--radius-md); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border: 1px solid rgba(10,11,20,0.04); }
+    .swatch .name { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-wide); text-transform: uppercase; }
+    .swatch .hex { font-family: var(--font-mono); font-size: 10.5px; opacity: 0.75; }
+    .swatch.primary    { background: var(--brand-primary);       color: #fff; }
+    .swatch.primary-h  { background: var(--brand-primary-hover); color: #fff; }
+    .swatch.primary-p  { background: var(--brand-primary-press); color: #fff; }
+    .swatch.primary-s  { background: var(--brand-primary-soft);  color: var(--brand-primary-press); }
+    .swatch.mint       { background: var(--brand-mint);          color: #fff; }
+    .swatch.mint-h     { background: var(--brand-mint-hover);    color: #fff; }
+    .swatch.mint-s     { background: var(--brand-mint-soft);     color: #064E3B; }
+    .swatch.warm       { background: var(--brand-warm);          color: var(--brand-warm-fg-on); }
+    .swatch.warm-h     { background: var(--brand-warm-hover);    color: #fff; }
+    .swatch.warm-s     { background: var(--brand-warm-soft);     color: var(--brand-warm-fg-on); }
+
+    .neutral-strip { display: grid; grid-template-columns: repeat(11, 1fr); height: 72px; border-radius: var(--radius-md); overflow: hidden; }
+    .neutral-strip > div { display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 6px; }
+    .neutral-strip > div .step { font-family: var(--font-mono); font-size: 10px; }
+    .ramp-meta { display: grid; grid-template-columns: repeat(11, 1fr); margin-top: 6px; font-family: var(--font-mono); font-size: 9.5px; color: var(--fg-muted); text-align: center; }
+
+    .semantic-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+    .semantic-tile { padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--bg-surface); }
+    .semantic-tile .dot { width: 10px; height: 10px; border-radius: 999px; margin-bottom: 8px; }
+    .semantic-tile .label { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-muted); }
+    .semantic-tile .value { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-strong); margin-top: 2px; }
+
+    .tags-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); margin-top: var(--space-4); }
+    .tag-card { padding: 12px 14px; border-radius: var(--radius-md); display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-subtle); background: var(--bg-surface); }
+    .tag-card .swatch-mini { width: 10px; height: 10px; border-radius: 999px; }
+    .tag-card .name { font-size: var(--fs-sm); font-weight: 600; color: var(--fg-strong); }
+    .tag-card .chip { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: var(--fs-2xs); font-weight: 700; }
+
+    /* Type */
+    .type-stack { margin-top: var(--space-8); display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+    .type-row { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: var(--space-6) var(--space-8); display: grid; grid-template-columns: 180px 1fr; gap: var(--space-8); align-items: baseline; }
+    .type-row .meta { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted); line-height: 1.5; }
+    .type-row .meta b { color: var(--fg-strong); font-weight: 600; display: block; font-family: var(--font-sans); font-size: var(--fs-sm); margin-bottom: 4px; }
+    .type-sample { color: var(--fg-strong); }
+    .type-display { font-size: 64px; line-height: 1.0; letter-spacing: -0.04em; font-weight: 800; }
+    .type-h1 { font-size: 38px; line-height: 1.05; letter-spacing: -0.028em; font-weight: 700; }
+    .type-h2 { font-size: 24px; line-height: 1.25; letter-spacing: -0.018em; font-weight: 700; }
+    .type-body { font-size: 15px; line-height: 1.55; font-weight: 500; color: var(--fg-default); }
+    .type-caption { font-size: 12px; line-height: 1.4; font-weight: 500; color: var(--fg-muted); }
+    .type-mono-sample { font-family: var(--font-mono); font-size: 18px; font-feature-settings: 'tnum' 1; letter-spacing: -0.01em; color: var(--fg-strong); font-weight: 500; }
+    .type-eyebrow-sample { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-muted); }
+
+    /* Spacing */
+    .spacing-grid { margin-top: var(--space-8); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: var(--space-6) var(--space-8); }
+    .spacing-row { display: grid; grid-template-columns: 100px 90px 1fr; gap: var(--space-5); align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+    .spacing-row:last-child { border-bottom: none; }
+    .spacing-row .token { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-strong); font-weight: 600; }
+    .spacing-row .px    { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted); text-align: right; }
+    .spacing-row .bar   { height: 14px; background: var(--brand-primary); border-radius: 4px; }
+
+    .radii-grid { margin-top: var(--space-6); display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-3); }
+    .radius-tile { aspect-ratio: 1/1; background: var(--brand-primary-soft); border: 1px solid rgba(79,70,229,0.18); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 12px; position: relative; }
+    .radius-tile .corner { position: absolute; top: 8px; left: 8px; width: 28px; height: 28px; background: var(--brand-primary); border-top-left-radius: inherit; }
+    .radius-tile .label { font-family: var(--font-mono); font-size: 10.5px; color: var(--brand-primary-press); font-weight: 600; }
+
+    .shadow-grid { margin-top: var(--space-6); display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-6); }
+    .shadow-tile { background: var(--bg-surface); padding: var(--space-6) 0 var(--space-4); border-radius: var(--radius-lg); text-align: center; border: 1px solid var(--border-subtle); }
+    .shadow-tile .demo { width: 80px; height: 80px; background: var(--bg-surface); border-radius: var(--radius-lg); margin: 0 auto; }
+    .shadow-tile.xs .demo { box-shadow: var(--shadow-xs); }
+    .shadow-tile.sm .demo { box-shadow: var(--shadow-sm); }
+    .shadow-tile.md .demo { box-shadow: var(--shadow-md); }
+    .shadow-tile.lg .demo { box-shadow: var(--shadow-lg); }
+    .shadow-tile.xl .demo { box-shadow: var(--shadow-xl); }
+    .shadow-tile .label { font-family: var(--font-mono); font-size: var(--fs-2xs); color: var(--fg-muted); margin-top: var(--space-4); }
+
+    /* Motion */
+    .motion-grid { margin-top: var(--space-8); display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+    .motion-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: var(--space-5) var(--space-6); }
+    .motion-curve { height: 60px; margin: var(--space-4) 0; position: relative; }
+    .motion-card .label { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-strong); font-weight: 600; }
+    .motion-card .dur { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); margin-top: 4px; }
+    .motion-card p { font-size: var(--fs-xs); color: var(--fg-muted); line-height: 1.5; margin-top: var(--space-3); }
+    .motion-ball { position: absolute; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; background: var(--brand-primary); border-radius: 999px; left: 0; animation: motion-demo 2.4s infinite; }
+    .motion-card.out .motion-ball   { animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    .motion-card.in .motion-ball    { animation-timing-function: cubic-bezier(0.4, 0, 1, 1); }
+    .motion-card.inout .motion-ball { animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+    .motion-card.spring .motion-ball{ animation-timing-function: cubic-bezier(0.34, 1.3, 0.64, 1); }
+    @keyframes motion-demo {
+      0%   { left: 0; }
+      40%  { left: calc(100% - 12px); }
+      50%  { left: calc(100% - 12px); }
+      90%  { left: 0; }
+      100% { left: 0; }
+    }
+    .motion-track { position: absolute; top: 50%; transform: translateY(-50%); left: 0; right: 0; height: 1px; background: var(--border-subtle); }
+
+    /* Icons */
+    .icons-row { margin-top: var(--space-8); padding: var(--space-6); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-2); }
+    .icon-tile { aspect-ratio: 1/1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: var(--radius-md); background: var(--bg-canvas); color: var(--fg-default); }
+    .icon-tile svg { width: 22px; height: 22px; stroke-width: 1.5; }
+    .icon-tile .name { font-family: var(--font-mono); font-size: 9.5px; color: var(--fg-muted); }
+
+    /* Voice */
+    .voice-table { margin-top: var(--space-8); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); overflow: hidden; }
+    .voice-row { display: grid; grid-template-columns: 240px 1fr 1fr; gap: var(--space-6); padding: var(--space-5) var(--space-6); border-top: 1px solid var(--border-subtle); align-items: flex-start; }
+    .voice-row:first-child { border-top: none; background: var(--bg-canvas); }
+    .voice-row.header { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-muted); }
+    .voice-context { font-size: var(--fs-sm); font-weight: 600; color: var(--fg-strong); line-height: 1.4; }
+    .voice-good, .voice-bad { font-size: var(--fs-sm); line-height: 1.5; padding-left: var(--space-4); position: relative; color: var(--fg-default); }
+    .voice-good::before { content: '\2713'; position: absolute; left: 0; color: var(--success); font-weight: 700; }
+    .voice-bad::before  { content: '\2715'; position: absolute; left: 0; color: var(--danger);  font-weight: 700; }
+    .voice-bad { color: var(--fg-muted); text-decoration: line-through; text-decoration-color: rgba(224,62,62,0.35); }
+
+    /* Components */
+    .components { margin-top: var(--space-8); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+    .comp-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: var(--space-6); }
+    .comp-card h3 { font-size: var(--fs-md); font-weight: 700; letter-spacing: -0.012em; margin-bottom: var(--space-4); }
+    .comp-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; padding: var(--space-3) 0; }
+
+    .btn { display: inline-flex; align-items: center; gap: 6px; height: var(--control-h-md); padding: 0 14px; border-radius: var(--radius-md); font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: 600; letter-spacing: -0.005em; border: 1px solid transparent; cursor: pointer; transition: all var(--dur-fast) var(--ease-out); }
+    .btn-primary { background: var(--brand-primary); color: var(--fg-on-brand); box-shadow: 0 1px 0 rgba(255,255,255,0.10) inset, 0 1px 2px rgba(10,11,20,0.20); }
+    .btn-primary:hover { background: var(--brand-primary-hover); }
+    .btn-secondary { background: var(--bg-surface); color: var(--fg-strong); border-color: var(--border-default); }
+    .btn-secondary:hover { background: var(--bg-hover); }
+    .btn-ghost { background: transparent; color: var(--fg-default); }
+    .btn-ghost:hover { background: var(--bg-hover); }
+    .btn-warm { background: var(--brand-warm); color: var(--brand-warm-fg-on); }
+    .btn-warm:hover { background: var(--brand-warm-hover); color: #fff; }
+    .btn-mint { background: var(--brand-mint); color: #fff; }
+    .btn-mint:hover { background: var(--brand-mint-hover); }
+    .btn-danger { background: var(--danger); color: var(--danger-fg-on); }
+    .btn .kbd { font-family: var(--font-mono); font-size: 11px; opacity: 0.75; margin-left: 4px; }
+
+    .input { height: var(--control-h-md); padding: 0 12px; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--bg-surface); font-family: var(--font-sans); font-size: var(--fs-sm); color: var(--fg-strong); display: inline-flex; align-items: center; gap: 8px; transition: all var(--dur-fast) var(--ease-out); width: 280px; }
+    .input .ph { color: var(--fg-muted); flex: 1; }
+    .input .kbd { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-muted); padding: 2px 6px; border-radius: 4px; background: var(--bg-sunken); border: 1px solid var(--border-subtle); }
+    .input.focus { border-color: var(--brand-primary); box-shadow: var(--shadow-focus); }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-sm); font-size: var(--fs-2xs); font-weight: 600; letter-spacing: -0.005em; }
+    .badge-mint   { background: var(--brand-mint-soft);    color: #064E3B; }
+    .badge-warm   { background: var(--brand-warm-soft);    color: var(--brand-warm-fg-on); }
+    .badge-info   { background: var(--brand-primary-soft); color: var(--brand-primary-press); }
+    .badge-danger { background: var(--danger-soft);        color: #7A1818; }
+    .badge-neutral{ background: var(--bg-sunken);          color: var(--fg-muted); }
+
+    .sample-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-4); box-shadow: var(--shadow-xs); }
+    .sample-card .top { display: flex; align-items: center; justify-content: space-between; }
+    .sample-card .top .label { font-size: var(--fs-2xs); font-weight: 700; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--fg-muted); }
+    .sample-card .value { font-size: 32px; font-weight: 700; letter-spacing: -0.028em; font-variant-numeric: tabular-nums; color: var(--fg-strong); margin-top: 6px; }
+    .sample-card .delta { font-size: var(--fs-xs); color: var(--success); font-family: var(--font-mono); font-weight: 500; }
+    .sample-spark { display: flex; gap: 2px; align-items: flex-end; height: 28px; margin-top: var(--space-3); }
+    .sample-spark > span { flex: 1; background: var(--border-subtle); border-radius: 1px; }
+    .sample-spark > span.live { background: var(--brand-primary); }
+
+    .decision { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
+    .decision-card { padding: var(--space-6); background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); }
+    .decision-card.brand { background: var(--brand-primary); border: none; color: #fff; position: relative; overflow: hidden; }
+    .decision-card.brand::before { content: ''; position: absolute; top: -60px; right: -60px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(245,158,11,0.40) 0%, transparent 60%); }
+    .decision-card .num { font-family: var(--font-mono); font-size: var(--fs-xs); opacity: 0.6; }
+    .decision-card h3 { font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.018em; margin-top: 6px; position: relative; }
+    .decision-card p  { font-size: var(--fs-sm); line-height: 1.5; margin-top: var(--space-3); opacity: 0.85; position: relative; }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <!-- COVER -->
+    <header class="cover">
+      <div class="cover-meta">
+        <span><span class="dot"></span>Identidade · oficial · consolidada</span>
+        <span>v 1.0 · 14 de mai. de 2026</span>
+      </div>
+
+      <div class="cover-logo">
+        <svg width="80" height="80" viewBox="0 0 48 48" fill="none">
+          <rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5"></rect>
+          <path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path>
+          <circle cx="35.5" cy="14" r="3" fill="#10B981"></circle>
+        </svg>
+        <span style="font-size: 56px; font-weight: 800; letter-spacing: -0.04em; color: var(--fg-strong);">DiChurch</span>
+      </div>
+
+      <h1 class="cover-title">Organização<br/>que <span style="color: var(--brand-primary);">acolhe</span>.</h1>
+      <p class="cover-tagline">SaaS de gestão para igrejas brasileiras — feito com a estrutura de uma ferramenta de trabalho moderna, o calor de um produto pensado para pessoas, e o refinamento de software premium.</p>
+
+      <dl class="cover-footer">
+        <div><dt>Identidade</dt><dd>Indigo · Mint · Amber</dd></div>
+        <div><dt>Tipografia</dt><dd class="mono">Manrope · JetBrains Mono</dd></div>
+        <div><dt>Idioma</dt><dd>Português · Brasil</dd></div>
+        <div><dt>Referências</dt><dd>Notion · Linear · Headspace</dd></div>
+      </dl>
+    </header>
+
+    <!-- MANIFESTO -->
+    <section id="manifesto">
+      <div class="eyebrow">01 · Manifesto</div>
+      <h2 class="section-title">Três tensões em equilíbrio.</h2>
+      <p class="lede">A identidade da DiChurch não escolhe entre produtividade e acolhimento — escolhe os dois, e adiciona refinamento como o terceiro vértice. Cada decisão visual responde a essa tríade.</p>
+
+      <div class="manifest">
+        <div class="manifest-card">
+          <h3>O que a marca diz</h3>
+          <p class="quote" style="margin-top: 14px;">"Sua igreja organizada como um produto sério, sem perder a sensação de comunidade. Tudo no seu lugar, todo mundo bem-vindo."</p>
+          <div class="manifest-pillars">
+            <div><div class="label">Tom</div><div class="value">Calmo &amp; confiante</div></div>
+            <div><div class="label">Pessoa</div><div class="value">Você, sentence-case</div></div>
+            <div><div class="label">Postura</div><div class="value">Prática, nunca pregadora</div></div>
+          </div>
+        </div>
+        <div class="manifest-card">
+          <h3>O que evitamos</h3>
+          <ul style="margin-top: 14px; padding-left: 18px; color: var(--fg-muted); line-height: 1.7;">
+            <li><strong style="color: var(--fg-strong);">Sem religiosidade decorativa.</strong> Sem cruzes, pombas, vitrais.</li>
+            <li><strong style="color: var(--fg-strong);">Sem emoji no chrome.</strong> Lucide cobre toda iconografia.</li>
+            <li><strong style="color: var(--fg-strong);">Sem fontes batidas.</strong> Nada de Inter, Roboto, system-ui.</li>
+            <li><strong style="color: var(--fg-strong);">Sem gradientes no produto.</strong> Reservados para marketing.</li>
+            <li><strong style="color: var(--fg-strong);">Sem bounce.</strong> Movimento confiante, nunca brincalhão.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGO -->
+    <section id="logo">
+      <div class="eyebrow">02 · Logo</div>
+      <h2 class="section-title">A marca DiChurch.</h2>
+      <p class="lede">Símbolo monogramático: o "D" como abertura, com uma faísca verde no canto superior — a marca de que algo está vivo, organizado, em movimento. O wordmark vem do mesmo universo da UI: Manrope, peso 800, tracking fechado.</p>
+
+      <div class="logo-grid">
+        <div class="logo-tile logo-tile-bg-light">
+          <svg width="80" height="80" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5"></rect><path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="35.5" cy="14" r="3" fill="#10B981"></circle></svg>
+          <span class="logo-tile-label">PRIMARY · LIGHT</span>
+        </div>
+        <div class="logo-tile logo-tile-bg-dark">
+          <svg width="80" height="80" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#fff"></rect><path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#0A0B14" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="35.5" cy="14" r="3" fill="#10B981"></circle></svg>
+          <span class="logo-tile-label">REVERSED · DARK</span>
+        </div>
+        <div class="logo-tile logo-tile-bg-brand">
+          <svg width="80" height="80" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#fff"></rect><path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#4F46E5" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="35.5" cy="14" r="3" fill="#F59E0B"></circle></svg>
+          <span class="logo-tile-label">ON BRAND</span>
+        </div>
+        <div class="logo-tile logo-tile-bg-soft">
+          <svg width="80" height="80" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5"></rect><path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="35.5" cy="14" r="3" fill="#10B981"></circle></svg>
+          <span class="logo-tile-label" style="color: var(--brand-primary-press)">ON SOFT</span>
+        </div>
+      </div>
+
+      <div class="construction">
+        <div class="construction-grid">
+          <svg width="192" height="192" viewBox="0 0 48 48">
+            <rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5"></rect>
+            <path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path>
+            <circle cx="35.5" cy="14" r="3" fill="#10B981"></circle>
+          </svg>
+        </div>
+        <div>
+          <h3 style="font-size: var(--fs-xl); font-weight: 700; letter-spacing: -0.018em; margin-bottom: var(--space-3);">Construção e clearspace</h3>
+          <p style="color: var(--fg-muted); line-height: var(--lh-normal);">O símbolo é construído numa grade 8×8. O "D" ocupa duas terças do quadrado; a faísca mint fica fixa no canto superior direito, alinhada à esquerda da grade. Mantenha sempre uma margem de respiro igual a 1× a faísca em torno do símbolo.</p>
+          <div class="construction-specs">
+            <div class="row"><span>grid</span><span>8 × 8</span></div>
+            <div class="row"><span>radius</span><span>10 / 48</span></div>
+            <div class="row"><span>stroke</span><span>3.5px</span></div>
+            <div class="row"><span>spark</span><span>r = 3</span></div>
+            <div class="row"><span>clearspace</span><span>≥ 1× spark</span></div>
+            <div class="row"><span>min size</span><span>20 × 20 px</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="donts">
+        <div class="dont">
+          <div class="dont-art">
+            <svg width="48" height="48" viewBox="0 0 48 48" style="transform: rotate(-12deg);"><rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5"></rect><path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="35.5" cy="14" r="3" fill="#10B981"></circle></svg>
+          </div>
+          <div class="dont-tag">Não rotacione</div>
+          <div class="dont-body">O símbolo sempre fica em sua orientação canônica.</div>
+        </div>
+        <div class="dont">
+          <div class="dont-art">
+            <svg width="48" height="48" viewBox="0 0 48 48"><rect x="2" y="2" width="44" height="44" rx="10" fill="#C44536"></rect><path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path><circle cx="35.5" cy="14" r="3" fill="#F59E0B"></circle></svg>
+          </div>
+          <div class="dont-tag">Não recolora</div>
+          <div class="dont-body">Use apenas os lockups oficiais. A cor da marca é fixa.</div>
+        </div>
+        <div class="dont">
+          <div class="dont-art">
+            <svg width="64" height="28" viewBox="0 0 64 28" preserveAspectRatio="none"><rect x="2" y="2" width="60" height="24" rx="6" fill="#4F46E5"></rect><path d="M14 7h11.2c6.4 0 11.3 2.5 11.3 5.5S31.6 18 25.2 18H14V7z" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"></path></svg>
+          </div>
+          <div class="dont-tag">Não distorça</div>
+          <div class="dont-body">Mantenha sempre a proporção 1:1 do símbolo.</div>
+        </div>
+        <div class="dont">
+          <div class="dont-art">
+            <svg width="48" height="48" viewBox="0 0 48 48"><defs><filter id="b1"><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter></defs><rect x="2" y="2" width="44" height="44" rx="10" fill="#4F46E5" filter="url(#b1)"></rect><path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round" filter="url(#b1)"></path></svg>
+          </div>
+          <div class="dont-tag">Não aplique efeito</div>
+          <div class="dont-body">Sem sombra externa, blur, brilho, ou stroke adicional.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLOR -->
+    <section id="color">
+      <div class="eyebrow">03 · Cor</div>
+      <h2 class="section-title">Indigo · Mint · Amber.</h2>
+      <p class="lede">Três cores, três funções. Indigo é a marca e a ação principal. Mint sinaliza que algo funcionou. Amber aquece momentos humanos — aniversários, mensagens fixadas, primeiras visitas. Sobre tudo, neutros frios em 11 passos.</p>
+
+      <div class="palette">
+        <div class="palette-block">
+          <h3>Brand · indigo</h3>
+          <div class="meta">A cor primária do produto. Usada em CTAs, foco, links, navegação ativa e o símbolo da marca.</div>
+          <div class="swatch-row">
+            <div class="swatch primary"><span class="name">PRIMARY</span><span class="hex">#4F46E5</span></div>
+            <div class="swatch primary-h"><span class="name">HOVER</span><span class="hex">#4338CA</span></div>
+            <div class="swatch primary-p"><span class="name">PRESS</span><span class="hex">#3730A3</span></div>
+            <div class="swatch primary-s"><span class="name">SOFT</span><span class="hex">#EEF0FE</span></div>
+          </div>
+        </div>
+        <div class="palette-block">
+          <h3>Mint · produtividade</h3>
+          <div class="meta">Sucesso, confirmação, status "ao vivo". A faísca da marca.</div>
+          <div class="swatch-row" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="swatch mint"><span class="name">MINT</span><span class="hex">#10B981</span></div>
+            <div class="swatch mint-h"><span class="name">HOVER</span><span class="hex">#059669</span></div>
+            <div class="swatch mint-s"><span class="name">SOFT</span><span class="hex">#ECFDF5</span></div>
+          </div>
+        </div>
+        <div class="palette-block">
+          <h3>Amber · acolhimento</h3>
+          <div class="meta">Momentos humanos. Aniversários, mensagens fixadas, "primeira visita". Nunca em CTAs primários.</div>
+          <div class="swatch-row" style="grid-template-columns: 1fr 1fr 1fr;">
+            <div class="swatch warm"><span class="name">AMBER</span><span class="hex">#F59E0B</span></div>
+            <div class="swatch warm-h"><span class="name">HOVER</span><span class="hex">#D97706</span></div>
+            <div class="swatch warm-s"><span class="name">SOFT</span><span class="hex">#FEF6E0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px;">
+          <h3 style="font-size: var(--fs-md); font-weight: 700;">Neutros · slate frio</h3>
+          <span style="font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted);">11 passos · 0 → 900</span>
+        </div>
+        <div class="neutral-strip" style="border: 1px solid var(--border-subtle);">
+          <div style="background: #FFFFFF; color: #0A0B14;"><span class="step">0</span></div>
+          <div style="background: #FCFCFD; color: #0A0B14;"><span class="step">25</span></div>
+          <div style="background: #F7F8FA; color: #0A0B14;"><span class="step">50</span></div>
+          <div style="background: #F1F2F5; color: #0A0B14;"><span class="step">100</span></div>
+          <div style="background: #E5E6EC; color: #0A0B14;"><span class="step">200</span></div>
+          <div style="background: #CBCDD6; color: #0A0B14;"><span class="step">300</span></div>
+          <div style="background: #9CA0AC; color: #FFFFFF;"><span class="step">400</span></div>
+          <div style="background: #6B6F7D; color: #FFFFFF;"><span class="step">500</span></div>
+          <div style="background: #4D5160; color: #FFFFFF;"><span class="step">600</span></div>
+          <div style="background: #353947; color: #FFFFFF;"><span class="step">700</span></div>
+          <div style="background: #0A0B14; color: #FFFFFF;"><span class="step">900</span></div>
+        </div>
+        <div class="ramp-meta">
+          <span>FFF</span><span>FCFCFD</span><span>F7F8FA</span><span>F1F2F5</span><span>E5E6EC</span><span>CBCDD6</span><span>9CA0AC</span><span>6B6F7D</span><span>4D5160</span><span>353947</span><span>0A0B14</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <h3 style="font-size: var(--fs-md); font-weight: 700; margin-bottom: 4px;">Cores semânticas</h3>
+        <div style="font-size: var(--fs-xs); color: var(--fg-muted);">Estados de sistema. Aplicadas apenas no contexto certo.</div>
+        <div class="semantic-row">
+          <div class="semantic-tile"><div class="dot" style="background: var(--success);"></div><div class="label">Success</div><div class="value">#10B981</div></div>
+          <div class="semantic-tile"><div class="dot" style="background: var(--warning);"></div><div class="label">Warning</div><div class="value">#D97706</div></div>
+          <div class="semantic-tile"><div class="dot" style="background: var(--danger);"></div><div class="label">Danger</div><div class="value">#E03E3E</div></div>
+          <div class="semantic-tile"><div class="dot" style="background: var(--info);"></div><div class="label">Info</div><div class="value">#4F46E5</div></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <h3 style="font-size: var(--fs-md); font-weight: 700; margin-bottom: 4px;">Tags de ministério</h3>
+        <div style="font-size: var(--fs-xs); color: var(--fg-muted);">Aplicadas no fundo soft + texto strong. Determinísticas — cada ministério tem sempre a mesma cor.</div>
+        <div class="tags-grid">
+          <div class="tag-card"><span class="swatch-mini" style="background: var(--tag-louvor);"></span><span class="name">Louvor</span><span class="chip" style="background: var(--tag-louvor-soft); color: var(--tag-louvor);">Louvor</span></div>
+          <div class="tag-card"><span class="swatch-mini" style="background: var(--tag-ensino);"></span><span class="name">Ensino</span><span class="chip" style="background: var(--tag-ensino-soft); color: var(--tag-ensino);">Ensino</span></div>
+          <div class="tag-card"><span class="swatch-mini" style="background: var(--tag-kids);"></span><span class="name">Kids</span><span class="chip" style="background: var(--tag-kids-soft); color: var(--tag-kids);">Kids</span></div>
+          <div class="tag-card"><span class="swatch-mini" style="background: var(--tag-jovens);"></span><span class="name">Jovens</span><span class="chip" style="background: var(--tag-jovens-soft); color: var(--tag-jovens);">Jovens</span></div>
+          <div class="tag-card"><span class="swatch-mini" style="background: var(--tag-recepcao);"></span><span class="name">Recepção</span><span class="chip" style="background: var(--tag-recepcao-soft); color: var(--tag-recepcao);">Recepção</span></div>
+          <div class="tag-card"><span class="swatch-mini" style="background: var(--tag-midia);"></span><span class="name">Mídia</span><span class="chip" style="background: var(--tag-midia-soft); color: var(--tag-midia);">Mídia</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPE -->
+    <section id="type">
+      <div class="eyebrow">04 · Tipografia</div>
+      <h2 class="section-title">Manrope &amp; JetBrains Mono.</h2>
+      <p class="lede">Manrope cobre tudo no produto — display, títulos, corpo, labels. JetBrains Mono é reservada para dados numéricos, IDs, atalhos de teclado e horários. Nada de mistura, nada de fontes "alternativas".</p>
+
+      <div class="type-stack">
+        <div class="type-row">
+          <div class="meta"><b>Display</b>Manrope 800 · 64 px<br/>tracking −0.04em<br/>line-height 1.0</div>
+          <div class="type-sample type-display">Sua igreja, organizada.</div>
+        </div>
+        <div class="type-row">
+          <div class="meta"><b>H1</b>Manrope 700 · 38 px<br/>tracking −0.028em</div>
+          <div class="type-sample type-h1">Próximas escalas desta semana</div>
+        </div>
+        <div class="type-row">
+          <div class="meta"><b>H2</b>Manrope 700 · 24 px<br/>tracking −0.018em</div>
+          <div class="type-sample type-h2">Aniversariantes da semana</div>
+        </div>
+        <div class="type-row">
+          <div class="meta"><b>Body</b>Manrope 500 · 15 px<br/>line-height 1.55</div>
+          <div class="type-sample type-body">Organize voluntários, eventos e comunicação da sua igreja num só lugar. Simples para todos os ministérios — do louvor à recepção.</div>
+        </div>
+        <div class="type-row">
+          <div class="meta"><b>Caption</b>Manrope 500 · 12 px<br/>text-muted</div>
+          <div class="type-sample type-caption">Atualizado às 09:42 · São Paulo, BR</div>
+        </div>
+        <div class="type-row">
+          <div class="meta"><b>Eyebrow</b>Manrope 700 · 11 px<br/>tracking +0.08em · uppercase</div>
+          <div class="type-sample type-eyebrow-sample">Próximas escalas</div>
+        </div>
+        <div class="type-row">
+          <div class="meta"><b>Mono</b>JetBrains Mono 500 · 18 px<br/>tabular-nums on</div>
+          <div class="type-sample type-mono-sample">R$ 12.480,00 · 142 membros · 19:30 · v2.4.1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPACING / RADII / SHADOWS -->
+    <section id="space">
+      <div class="eyebrow">05 · Espaço &amp; forma</div>
+      <h2 class="section-title">Base 4. Cantos contidos.</h2>
+      <p class="lede">Toda métrica do produto deriva de 4px. Radii ficam entre 4 e 16px — geometria contida, nunca exagerada. Pill (999px) é reservada para badges e chips.</p>
+
+      <div class="spacing-grid">
+        <div class="spacing-row"><span class="token">--space-1</span><span class="px">4 px</span><div class="bar" style="width: 4px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-2</span><span class="px">8 px</span><div class="bar" style="width: 8px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-3</span><span class="px">12 px</span><div class="bar" style="width: 12px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-4</span><span class="px">16 px</span><div class="bar" style="width: 16px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-5</span><span class="px">20 px</span><div class="bar" style="width: 20px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-6</span><span class="px">24 px</span><div class="bar" style="width: 24px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-8</span><span class="px">32 px</span><div class="bar" style="width: 32px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-10</span><span class="px">40 px</span><div class="bar" style="width: 40px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-14</span><span class="px">56 px</span><div class="bar" style="width: 56px;"></div></div>
+        <div class="spacing-row"><span class="token">--space-20</span><span class="px">80 px</span><div class="bar" style="width: 80px;"></div></div>
+      </div>
+
+      <h3 style="margin-top: 40px; font-size: var(--fs-md); font-weight: 700;">Radii</h3>
+      <div class="radii-grid">
+        <div class="radius-tile" style="border-radius: 4px;"><div class="corner" style="border-top-left-radius: 4px;"></div><div class="label">4 · xs</div></div>
+        <div class="radius-tile" style="border-radius: 6px;"><div class="corner" style="border-top-left-radius: 6px;"></div><div class="label">6 · sm</div></div>
+        <div class="radius-tile" style="border-radius: 8px;"><div class="corner" style="border-top-left-radius: 8px;"></div><div class="label">8 · md</div></div>
+        <div class="radius-tile" style="border-radius: 12px;"><div class="corner" style="border-top-left-radius: 12px;"></div><div class="label">12 · lg</div></div>
+        <div class="radius-tile" style="border-radius: 16px;"><div class="corner" style="border-top-left-radius: 16px;"></div><div class="label">16 · xl</div></div>
+        <div class="radius-tile" style="border-radius: 20px;"><div class="corner" style="border-top-left-radius: 20px;"></div><div class="label">20 · 2xl</div></div>
+        <div class="radius-tile" style="border-radius: 999px;"><div class="corner" style="border-top-left-radius: 999px;"></div><div class="label">∞ · pill</div></div>
+      </div>
+
+      <h3 style="margin-top: 40px; font-size: var(--fs-md); font-weight: 700;">Elevação</h3>
+      <div class="shadow-grid">
+        <div class="shadow-tile xs"><div class="demo"></div><div class="label">--shadow-xs</div></div>
+        <div class="shadow-tile sm"><div class="demo"></div><div class="label">--shadow-sm</div></div>
+        <div class="shadow-tile md"><div class="demo"></div><div class="label">--shadow-md</div></div>
+        <div class="shadow-tile lg"><div class="demo"></div><div class="label">--shadow-lg</div></div>
+        <div class="shadow-tile xl"><div class="demo"></div><div class="label">--shadow-xl</div></div>
+      </div>
+    </section>
+
+    <!-- MOTION -->
+    <section id="motion">
+      <div class="eyebrow">06 · Movimento</div>
+      <h2 class="section-title">Confiante. Quase nunca brincalhão.</h2>
+      <p class="lede">Curva padrão de saída para 95% das transições. Spring é reservado para confirmações pessoais — uma escala confirmada, uma mensagem enviada. Sem bounce gratuito, sem overshoot.</p>
+
+      <div class="motion-grid">
+        <div class="motion-card out">
+          <div class="label">--ease-out</div>
+          <div class="motion-curve"><div class="motion-track"></div><div class="motion-ball"></div></div>
+          <div class="dur">cubic-bezier(0.16, 1, 0.3, 1)</div>
+          <p>Curva padrão. Aparições, deslocamentos, fade-ins. Confiante e imediata.</p>
+        </div>
+        <div class="motion-card in">
+          <div class="label">--ease-in</div>
+          <div class="motion-curve"><div class="motion-track"></div><div class="motion-ball"></div></div>
+          <div class="dur">cubic-bezier(0.4, 0, 1, 1)</div>
+          <p>Saídas — fechar modal, dismiss toast. Algo deixando o palco.</p>
+        </div>
+        <div class="motion-card inout">
+          <div class="label">--ease-inout</div>
+          <div class="motion-curve"><div class="motion-track"></div><div class="motion-ball"></div></div>
+          <div class="dur">cubic-bezier(0.4, 0, 0.2, 1)</div>
+          <p>Mudanças contínuas — sidebar collapse, modo dark/light.</p>
+        </div>
+        <div class="motion-card spring">
+          <div class="label">--ease-spring</div>
+          <div class="motion-curve"><div class="motion-track"></div><div class="motion-ball"></div></div>
+          <div class="dur">cubic-bezier(0.34, 1.3, 0.64, 1)</div>
+          <p>Confirmações humanas. Coração reage, "presença confirmada".</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 32px; padding: 24px 28px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted);">--dur-instant</div>
+          <div style="font-size: 28px; font-weight: 700; letter-spacing: -0.028em; margin-top: 4px;">80<span style="font-size: 14px; color: var(--fg-muted); font-weight: 500;"> ms</span></div>
+          <div style="font-size: var(--fs-xs); color: var(--fg-muted); margin-top: 4px;">hover · press</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted);">--dur-fast</div>
+          <div style="font-size: 28px; font-weight: 700; letter-spacing: -0.028em; margin-top: 4px;">120<span style="font-size: 14px; color: var(--fg-muted); font-weight: 500;"> ms</span></div>
+          <div style="font-size: var(--fs-xs); color: var(--fg-muted); margin-top: 4px;">tooltip · chip</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted);">--dur-base</div>
+          <div style="font-size: 28px; font-weight: 700; letter-spacing: -0.028em; margin-top: 4px;">200<span style="font-size: 14px; color: var(--fg-muted); font-weight: 500;"> ms</span></div>
+          <div style="font-size: var(--fs-xs); color: var(--fg-muted); margin-top: 4px;">dropdown · panel</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted);">--dur-slow</div>
+          <div style="font-size: 28px; font-weight: 700; letter-spacing: -0.028em; margin-top: 4px;">280<span style="font-size: 14px; color: var(--fg-muted); font-weight: 500;"> ms</span></div>
+          <div style="font-size: var(--fs-xs); color: var(--fg-muted); margin-top: 4px;">route · modal</div>
+        </div>
+        <div>
+          <div style="font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--fg-muted);">--dur-slower</div>
+          <div style="font-size: 28px; font-weight: 700; letter-spacing: -0.028em; margin-top: 4px;">400<span style="font-size: 14px; color: var(--fg-muted); font-weight: 500;"> ms</span></div>
+          <div style="font-size: var(--fs-xs); color: var(--fg-muted); margin-top: 4px;">toast · celebrate</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ICONS -->
+    <section id="icons">
+      <div class="eyebrow">07 · Iconografia</div>
+      <h2 class="section-title">Lucide, sempre 1.5px.</h2>
+      <p class="lede">Sem emoji no chrome. Sem cruzes, pombas ou vitrais. A iconografia é neutra e funcional — sinaliza ação ou categoria, nunca decoração. Stroke 1.5px, currentColor, escalas 14 / 16 / 18 / 20 / 24.</p>
+
+      <div class="icons-row">
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg><span class="name">home</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="name">users</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg><span class="name">calendar</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span class="name">message</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg><span class="name">finance</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg><span class="name">music</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span class="name">book</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="name">clock</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="name">check</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg><span class="name">close</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg><span class="name">coffee</span></div>
+        <div class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="name">settings</span></div>
+      </div>
+    </section>
+
+    <!-- VOICE -->
+    <section id="voice">
+      <div class="eyebrow">08 · Voz</div>
+      <h2 class="section-title">Calma, prática, pt-BR.</h2>
+      <p class="lede">Você, sentence-case, frases curtas. Sem "Deus abençoe" no chrome, sem exclamação fora de aniversários, sem corporatês. Linguagem operacional para gente que cuida de gente.</p>
+
+      <div class="voice-table">
+        <div class="voice-row header">
+          <div>Contexto</div>
+          <div>DiChurch</div>
+          <div>Evitar</div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-context">Empty state · membros</div>
+          <div class="voice-good">Nenhum membro cadastrado ainda. Adicione o primeiro para começar.</div>
+          <div class="voice-bad">Ops! Que pena, sua igreja ainda não tem ninguém!</div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-context">Toast de sucesso</div>
+          <div class="voice-good">Escala salva.</div>
+          <div class="voice-bad">Tudo certo! Sua escala foi salva com sucesso!</div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-context">Confirmar destrutiva</div>
+          <div class="voice-good">Remover este membro? Esta ação não pode ser desfeita.</div>
+          <div class="voice-bad">Tem certeza absoluta que deseja excluir permanentemente?</div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-context">Aniversariantes</div>
+          <div class="voice-good">Aniversariantes da semana</div>
+          <div class="voice-bad">Festinhas da semana!</div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-context">CTA login</div>
+          <div class="voice-good">Entrar</div>
+          <div class="voice-bad">Entrar na sua casa</div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-context">Onboarding passo 1</div>
+          <div class="voice-good">Vamos configurar sua igreja em 3 passos.</div>
+          <div class="voice-bad">Bem-vindo(a) à família DiChurch!</div>
+        </div>
+        <div class="voice-row">
+          <div class="voice-context">Notificação push</div>
+          <div class="voice-good">Lucas confirmou presença na escala de domingo.</div>
+          <div class="voice-bad">Boa notícia! Lucas vai estar lá!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section id="components">
+      <div class="eyebrow">09 · Componentes</div>
+      <h2 class="section-title">Primitivos definitivos.</h2>
+      <p class="lede">Cada componente abaixo é a versão oficial. Tudo que for novo herda destes. Buttons em altura 36, inputs em 36, badges 18-20.</p>
+
+      <div class="components">
+        <div class="comp-card">
+          <h3>Buttons</h3>
+          <div class="comp-row">
+            <button class="btn btn-primary">Salvar <span class="kbd">⌘S</span></button>
+            <button class="btn btn-secondary">Cancelar</button>
+            <button class="btn btn-ghost">Voltar</button>
+          </div>
+          <div class="comp-row">
+            <button class="btn btn-mint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              Confirmar presença
+            </button>
+            <button class="btn btn-warm">Felicitar</button>
+            <button class="btn btn-danger">Remover</button>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <h3>Input</h3>
+          <div class="comp-row">
+            <div class="input">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--fg-muted);"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+              <span class="ph">Buscar pessoas, escalas, eventos…</span>
+              <span class="kbd">⌘K</span>
+            </div>
+          </div>
+          <div class="comp-row" style="margin-top: 8px;">
+            <div class="input focus">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--brand-primary);"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span style="color: var(--fg-strong);">renata@vidanova.org</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <h3>Badges</h3>
+          <div class="comp-row">
+            <span class="badge badge-mint"><span style="width:6px;height:6px;border-radius:999px;background:var(--brand-mint);"></span>Confirmado</span>
+            <span class="badge badge-warm">Aniversário hoje</span>
+            <span class="badge badge-info">Próximo</span>
+            <span class="badge badge-danger">Conflito</span>
+            <span class="badge badge-neutral">Rascunho</span>
+          </div>
+          <div class="comp-row">
+            <span class="badge" style="background: var(--tag-louvor-soft); color: var(--tag-louvor);">Louvor</span>
+            <span class="badge" style="background: var(--tag-ensino-soft); color: var(--tag-ensino);">Ensino</span>
+            <span class="badge" style="background: var(--tag-kids-soft); color: var(--tag-kids);">Kids</span>
+            <span class="badge" style="background: var(--tag-jovens-soft); color: var(--tag-jovens);">Jovens</span>
+            <span class="badge" style="background: var(--tag-midia-soft); color: var(--tag-midia);">Mídia</span>
+          </div>
+        </div>
+
+        <div class="comp-card">
+          <h3>Card · métrica</h3>
+          <div class="sample-card">
+            <div class="top">
+              <span class="label">Membros ativos</span>
+              <span class="badge badge-mint" style="font-size: 10px;">+8</span>
+            </div>
+            <div class="value">142</div>
+            <div class="delta">↑ 6% vs. abril</div>
+            <div class="sample-spark">
+              <span style="height: 40%;"></span>
+              <span style="height: 55%;"></span>
+              <span style="height: 50%;"></span>
+              <span style="height: 65%;"></span>
+              <span style="height: 60%;"></span>
+              <span style="height: 78%;"></span>
+              <span style="height: 70%;"></span>
+              <span style="height: 88%;"></span>
+              <span style="height: 84%;"></span>
+              <span class="live" style="height: 100%;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEXT -->
+    <section id="next">
+      <div class="eyebrow">10 · Próximos passos</div>
+      <h2 class="section-title">A consolidação é um ponto de partida.</h2>
+      <p class="lede">Com a identidade trancada, o foco agora é profundidade nos fluxos críticos do produto. Tudo abaixo herda diretamente das decisões deste documento.</p>
+
+      <div class="decision">
+        <div class="decision-card brand">
+          <span class="num" style="color: rgba(255,255,255,0.55);">PRÓX · 01</span>
+          <h3>Signup &amp; criar igreja</h3>
+          <p>Do CTA à primeira igreja criada. Inclui validação, OAuth, e o primeiro estado vazio acolhedor.</p>
+        </div>
+        <div class="decision-card">
+          <span class="num">PRÓX · 02</span>
+          <h3>Onboarding em 3 passos</h3>
+          <p>Igreja → primeiro ministério → convite de voluntários. Cada passo navegável, com estados de progresso.</p>
+        </div>
+        <div class="decision-card">
+          <span class="num">PRÓX · 03</span>
+          <h3>Escalas — fluxo completo</h3>
+          <p>Lista → detalhe → confirmar → recusar → solicitar substituição. Estados reais, conflitos visíveis.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

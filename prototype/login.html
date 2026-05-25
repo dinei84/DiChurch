@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiChurch · Acesso</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+    body {
+      font-family: var(--font-display);
+      color: var(--fg-default);
+      background: var(--bg-canvas);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 980px) {
+      body { grid-template-columns: 1fr; }
+      .hero { display: none; }
+    }
+
+    /* Form side ------------------------------------------------------- */
+    .form-side {
+      display: flex; flex-direction: column;
+      padding: 36px 48px;
+      background: var(--bg-surface);
+      min-width: 0;
+      overflow: auto;
+    }
+    .brand-row {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 16px; color: var(--fg-strong);
+      letter-spacing: -0.018em;
+    }
+    .brand-row svg { width: 30px; height: 30px; }
+    .brand-row span small { display: block; color: var(--fg-muted); font-weight: 500; font-size: 11.5px; margin-top: 1px; }
+
+    .form-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+    }
+    .form-card {
+      width: 100%;
+      max-width: 380px;
+      display: flex; flex-direction: column;
+      gap: 22px;
+    }
+    .eyebrow {
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--brand-primary);
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 6px 0 4px;
+      font-size: 32px; font-weight: 700;
+      letter-spacing: -0.024em;
+      color: var(--fg-strong);
+    }
+    .sub { font-size: 14px; color: var(--fg-muted); }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 12px; font-weight: 600;
+      color: var(--fg-strong);
+    }
+    .input-wrap {
+      display: flex; align-items: center;
+      height: 44px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 10px;
+      padding: 0 12px;
+      gap: 10px;
+      transition: border-color 120ms, box-shadow 120ms;
+    }
+    .input-wrap:focus-within {
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 4px rgba(79,70,229,0.12);
+    }
+    .input-wrap svg { width: 16px; height: 16px; color: var(--fg-muted); flex-shrink: 0; }
+    .input-wrap input {
+      flex: 1; min-width: 0;
+      border: none; outline: none; background: transparent;
+      font-family: inherit; font-size: 14px;
+      color: var(--fg-strong);
+    }
+    .input-wrap .show {
+      background: none; border: none; cursor: pointer;
+      color: var(--fg-muted); padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .input-wrap .show:hover { color: var(--fg-strong); }
+
+    .options {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .options label {
+      display: inline-flex; align-items: center; gap: 6px;
+      color: var(--fg-default);
+    }
+    .options label input { accent-color: var(--brand-primary); }
+    .options a { color: var(--brand-primary); font-weight: 600; text-decoration: none; }
+
+    .btn {
+      height: 44px;
+      width: 100%;
+      border-radius: 10px;
+      border: none;
+      font-family: inherit;
+      font-size: 14px; font-weight: 600;
+      letter-spacing: -0.002em;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 120ms cubic-bezier(0.2,0.8,0.2,1), background 120ms, box-shadow 120ms;
+    }
+    .btn-primary {
+      background: var(--brand-primary); color: #fff;
+      box-shadow: 0 6px 16px -4px rgba(79,70,229,0.35);
+    }
+    .btn-primary:hover { background: var(--brand-primary-hover); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-secondary {
+      background: var(--bg-surface); color: var(--fg-strong);
+      border: 1px solid var(--border-default);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
+    .btn svg { width: 16px; height: 16px; }
+
+    .divider {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 11px; color: var(--fg-muted);
+      text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+    }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border-subtle); }
+
+    .alt-foot { font-size: 13px; color: var(--fg-muted); text-align: center; }
+    .alt-foot a { color: var(--brand-primary); font-weight: 600; text-decoration: none; }
+
+    /* Demo hint card (live demo affordance) */
+    .demo-hint {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--brand-mint-soft);
+      border: 1px dashed color-mix(in srgb, var(--brand-mint) 50%, transparent);
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 12.5px; color: var(--brand-mint-hover);
+      line-height: 1.5;
+    }
+    .demo-hint svg { width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; }
+    .demo-hint strong { color: #064E3B; }
+
+    .form-footer {
+      margin-top: 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--fg-muted);
+    }
+
+    /* Hero side ------------------------------------------------------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 800px 600px at 20% 18%, rgba(255,255,255,0.18), transparent 55%),
+        linear-gradient(160deg, #4F46E5 0%, #3730A3 65%, #1E1B4B 100%);
+      color: #fff;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(16,185,129,0.18), transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(245,158,11,0.10), transparent 35%);
+      pointer-events: none;
+    }
+    .hero > * { position: relative; z-index: 1; }
+    .hero-head {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+    .hero-head .dot {
+      width: 7px; height: 7px;
+      background: var(--brand-mint);
+      border-radius: 999px;
+    }
+    .hero-body { max-width: 480px; }
+    .hero h2 {
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.15;
+      margin: 8px 0 16px;
+    }
+    .hero p {
+      font-size: 15px; line-height: 1.55;
+      color: rgba(255,255,255,0.75);
+      margin: 0;
+    }
+
+    .hero-card {
+      margin-top: 26px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-card .avatar {
+      width: 40px; height: 40px; border-radius: 999px;
+      background: linear-gradient(135deg, #34D399, #10B981);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px;
+      flex-shrink: 0;
+    }
+    .hero-card .body {
+      font-size: 13px; line-height: 1.4;
+      color: rgba(255,255,255,0.85);
+    }
+    .hero-card .body strong { color: #fff; font-weight: 600; }
+    .hero-card .meta { color: rgba(255,255,255,0.55); font-size: 11.5px; margin-top: 4px; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-top: 28px;
+    }
+    .hero-stat {
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+    }
+    .hero-stat .val {
+      font-family: var(--font-mono);
+      font-size: 22px; font-weight: 700; color: #fff;
+      letter-spacing: -0.014em;
+    }
+    .hero-stat .lab {
+      font-size: 11px; color: rgba(255,255,255,0.6);
+      margin-top: 2px;
+    }
+
+    .hero-foot {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11.5px; color: rgba(255,255,255,0.55);
+    }
+    .hero-foot kbd {
+      font-family: var(--font-mono);
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 10.5px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Form side ----------------------------------------------------- -->
+  <section class="form-side">
+    <div class="brand-row">
+      <svg viewBox="0 0 48 48" fill="none">
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="#4F46E5"/>
+        <path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
+        <circle cx="35" cy="14" r="3" fill="#10B981"/>
+      </svg>
+      <span>DiChurch<small>Igreja Vida Nova</small></span>
+    </div>
+
+    <div class="form-stage">
+      <form class="form-card" id="login-form" novalidate>
+        <div>
+          <div class="eyebrow">Bem-vinda de volta</div>
+          <h1>Entrar</h1>
+          <p class="sub">Acesse o painel da sua igreja.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">E-mail</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6 12 13 2 6M2 6h20v12H2z"/></svg>
+            <input id="email" type="email" autocomplete="username" value="renata@vidanova.org" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 11H5v10h14V11zM8 11V7a4 4 0 1 1 8 0v4"/></svg>
+            <input id="password" type="password" autocomplete="current-password" value="demo2026" />
+            <button type="button" class="show" id="toggle-pw" aria-label="Mostrar senha">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-8 10-8 10 8 10 8-4 8-10 8S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="options">
+          <label><input type="checkbox" checked /> Lembrar de mim</label>
+          <a href="#">Esqueci a senha</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Entrar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+
+        <div class="divider">ou</div>
+
+        <button type="button" class="btn btn-secondary" id="google-btn">
+          <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.99.66-2.25 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.07H2.18A11 11 0 0 0 1 12c0 1.78.43 3.46 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.2 1.64l3.15-3.15C17.45 2.1 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>
+          Continuar com Google
+        </button>
+
+        <div class="demo-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
+          <div>
+            <strong>Modo demonstração ativo.</strong> Credenciais já preenchidas — clique em
+            "Entrar" pra continuar a apresentação.
+          </div>
+        </div>
+
+        <p class="alt-foot">
+          Sua igreja ainda não usa DiChurch?
+          <a href="#" id="signup-link">Crie uma conta</a>
+        </p>
+      </form>
+    </div>
+
+    <div class="form-footer">
+      <span>© 2026 DiChurch · Todos os direitos reservados</span>
+      <span>pt-BR</span>
+    </div>
+  </section>
+
+  <!-- Hero side ------------------------------------------------------ -->
+  <section class="hero">
+    <div class="hero-head"><span class="dot"></span>Em uso por 142 voluntários hoje</div>
+
+    <div class="hero-body">
+      <h2>Sua igreja organizada — sem fricção, sem planilha.</h2>
+      <p>
+        Membros, escalas, comunicação e financeiro no mesmo lugar. O líder vê o todo;
+        o voluntário recebe só o que importa pra ele.
+      </p>
+
+      <div class="hero-card">
+        <div class="avatar">LA</div>
+        <div class="body">
+          <strong>Lucas Almeida</strong> confirmou presença na escala de louvor — culto de domingo.
+          <div class="meta">há 4 minutos · via app mobile</div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="val">142</div>
+          <div class="lab">membros ativos</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val">8</div>
+          <div class="lab">escalas próximas</div>
+        </div>
+        <div class="hero-stat">
+          <div class="val">+12%</div>
+          <div class="lab">doações vs abril</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-foot">
+      Próxima cena: <strong style="color:#fff">Onboarding</strong> — pressione <kbd>→</kbd>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('login-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      btn.innerHTML = '<span style="display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;border-radius:50%;animation:spin 700ms linear infinite"></span> Entrando…';
+      const css = document.createElement('style');
+      css.textContent = '@keyframes spin{to{transform:rotate(360deg)}}';
+      document.head.appendChild(css);
+      setTimeout(() => window.parent.postMessage({ type: 'demo:next' }, '*'), 700);
+    });
+
+    document.getElementById('toggle-pw').addEventListener('click', () => {
+      const i = document.getElementById('password');
+      i.type = i.type === 'password' ? 'text' : 'password';
+    });
+
+    document.getElementById('signup-link').addEventListener('click', (e) => {
+      e.preventDefault();
+      window.parent.postMessage({ type: 'demo:goto', scene: 'onboarding' }, '*');
+    });
+    document.getElementById('google-btn').addEventListener('click', () => {
+      window.parent.postMessage({ type: 'demo:next' }, '*');
+    });
+
+    // Enter on the form already triggers submit. Also surface ←/→ keys to parent
+    // so the apresentador's keyboard navigation isn't trapped by the iframe.
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'ArrowRight') window.parent.postMessage({ type: 'demo:next' }, '*');
+      if (e.key === 'ArrowLeft')  window.parent.postMessage({ type: 'demo:prev' }, '*');
+    });
+  </script>
+</body>
+</html>

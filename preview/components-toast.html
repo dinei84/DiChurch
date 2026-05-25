@@ -1,0 +1,59 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Toast &amp; tooltip</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 22px 24px; display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+
+  .toast {
+    background: #131829; color: #F4F6FB; border-radius: 12px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25); font-size: 13px;
+    font-weight: 500; max-width: 320px;
+  }
+  .toast .dot { width: 8px; height: 8px; border-radius: 999px; background: #16A364; flex-shrink: 0; }
+  .toast .action { color: #8AB4FF; font-weight: 600; margin-left: 6px; cursor: pointer; }
+  .toast .x { color: #8C94A8; margin-left: auto; cursor: pointer; }
+
+  .tooltip-wrap { position: relative; padding: 32px 14px 14px; }
+  .anchor { display: inline-block; padding: 6px 10px; border: 1px dashed #CBD0DD; border-radius: 8px; font-size: 12px; color: #6E7689; }
+  .tooltip {
+    position: absolute; top: 0; left: 14px;
+    background: #0B1020; color: #fff; padding: 6px 9px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 500; white-space: nowrap;
+  }
+  .tooltip::after {
+    content: ''; position: absolute; bottom: -4px; left: 16px;
+    width: 8px; height: 8px; background: #0B1020; transform: rotate(45deg);
+  }
+
+  .empty {
+    border: 1px dashed #CBD0DD; border-radius: 12px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 6px; align-items: center;
+    text-align: center; max-width: 280px;
+  }
+  .empty .icon { width: 36px; height: 36px; border-radius: 10px; background: #F1ECFE; display: flex; align-items: center; justify-content: center; }
+  .empty .icon svg { width: 18px; height: 18px; stroke: #7C3AED; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .empty .title { font-size: 13px; font-weight: 600; color: #0B1020; }
+  .empty .body  { font-size: 12px; color: #6E7689; line-height: 1.4; }
+</style></head><body>
+
+<div class="toast">
+  <span class="dot"></span>
+  <span>Escala salva.</span>
+  <span class="action">Desfazer</span>
+  <span class="x">×</span>
+</div>
+
+<div class="tooltip-wrap">
+  <span class="tooltip">Atalho: ⌘ + K para pesquisa global</span>
+  <span class="anchor">Pesquisar</span>
+</div>
+
+<div class="empty">
+  <div class="icon">
+    <svg viewBox="0 0 24 24"><path d="M9 11h6m-3-3v6M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+  </div>
+  <div class="title">Nenhum evento esta semana</div>
+  <div class="body">Crie o primeiro para começar a montar a programação.</div>
+</div>
+
+</body></html>

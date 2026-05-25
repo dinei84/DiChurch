@@ -1,0 +1,57 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Semantic colors</title>
+<link rel="stylesheet" href="_card.css">
+<style>
+  body { padding: 18px 20px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .swatch {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+  .swatch .top {
+    height: 56px; display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 600; font-size: 13px;
+  }
+  .swatch .bottom {
+    padding: 10px 12px; background: var(--bg-surface);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .swatch .label { font-size: 12px; font-weight: 600; color: var(--fg-strong); }
+  .swatch .hex { font-family: var(--font-mono); font-size: 10.5px; color: var(--fg-muted); }
+  .soft-row { display: flex; gap: 8px; align-items: center; margin-top: 2px; }
+  .pill { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+</style></head><body>
+<div class="grid">
+  <div class="swatch">
+    <div class="top" style="background:#16A364">Success</div>
+    <div class="bottom">
+      <div class="label">Success</div>
+      <div class="hex">#16A364 · soft #E4F6EC</div>
+      <div class="soft-row"><span class="pill" style="background:#E4F6EC;color:#0A6940">Confirmado</span></div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="top" style="background:#D97706">Warning</div>
+    <div class="bottom">
+      <div class="label">Warning</div>
+      <div class="hex">#D97706 · soft #FDF1DD</div>
+      <div class="soft-row"><span class="pill" style="background:#FDF1DD;color:#92450C">Pendente</span></div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="top" style="background:#DC2626">Danger</div>
+    <div class="bottom">
+      <div class="label">Danger</div>
+      <div class="hex">#DC2626 · soft #FBE5E5</div>
+      <div class="soft-row"><span class="pill" style="background:#FBE5E5;color:#A11919">Conflito</span></div>
+    </div>
+  </div>
+  <div class="swatch">
+    <div class="top" style="background:#4F46E5">Info</div>
+    <div class="bottom">
+      <div class="label">Info</div>
+      <div class="hex">#4F46E5 · soft #EAF0FE</div>
+      <div class="soft-row"><span class="pill" style="background:#EAF0FE;color:#3730A3">Em revisão</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

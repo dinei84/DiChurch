@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=2000" />
+  <title>DiChurch · 4 direções de identidade visual</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    html, body { height: 100%; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="../ui_kits/web_app/design-canvas.jsx"></script>
+  <script type="text/babel" src="shared.jsx"></script>
+  <script type="text/babel" src="Direction1_Minimal.jsx"></script>
+  <script type="text/babel" src="Direction2_Human.jsx"></script>
+  <script type="text/babel" src="Direction3_Productivity.jsx"></script>
+  <script type="text/babel" src="Direction4_Community.jsx"></script>
+
+  <script type="text/babel">
+    function BrandingHub() {
+      return (
+        <DesignCanvas
+          title="DiChurch · 4 direções de identidade"
+          subtitle="Cada direção tem: marca completa, paleta, tipografia, componentes, motion, login, dashboard e mobile. Clique numa artboard para focar em fullscreen."
+        >
+          <DCSection id="d1" title="01 · Minimalista premium" subtitle="Linear / Vercel. Monocromático, editorial, bronze como único acento. Para igrejas que querem transmitir maturidade e seriedade.">
+            <DCArtboard id="d1-sheet"     label="Brand sheet"  width={1200} height={880}><D1BrandSheet /></DCArtboard>
+            <DCArtboard id="d1-login"     label="Login"        width={1120} height={720}><D1Login /></DCArtboard>
+            <DCArtboard id="d1-dashboard" label="Dashboard"    width={1280} height={820}><D1Dashboard /></DCArtboard>
+            <DCArtboard id="d1-mobile"    label="Mobile · início" width={360} height={720}><D1Mobile /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="d2" title="02 · Humano e acolhedor" subtitle="Headspace / Mailchimp. Terracota + saje + mel, serif suave nos títulos, cantos arredondados. Para igrejas que valorizam comunidade e calor.">
+            <DCArtboard id="d2-sheet"     label="Brand sheet"  width={1200} height={880}><D2BrandSheet /></DCArtboard>
+            <DCArtboard id="d2-login"     label="Login"        width={1120} height={720}><D2Login /></DCArtboard>
+            <DCArtboard id="d2-dashboard" label="Dashboard"    width={1280} height={820}><D2Dashboard /></DCArtboard>
+            <DCArtboard id="d2-mobile"    label="Mobile · início" width={360} height={720}><D2Mobile /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="d3" title="03 · Produtividade SaaS" subtitle="Notion / Linear / ClickUp. Indigo + mint, wordmark lowercase, atalhos de teclado em todo lugar. Para igrejas que querem operação rápida e organizada.">
+            <DCArtboard id="d3-sheet"     label="Brand sheet"  width={1200} height={880}><D3BrandSheet /></DCArtboard>
+            <DCArtboard id="d3-login"     label="Login"        width={1120} height={720}><D3Login /></DCArtboard>
+            <DCArtboard id="d3-dashboard" label="Dashboard"    width={1280} height={820}><D3Dashboard /></DCArtboard>
+            <DCArtboard id="d3-mobile"    label="Mobile · hoje" width={360} height={720}><D3Mobile /></DCArtboard>
+          </DCSection>
+
+          <DCSection id="d4" title="04 · Comunidade + tecnologia" subtitle="Discord / fintech moderna. Gradiente azul→teal→coral, sensação ao-vivo, energia de rede. Para igrejas grandes ou multi-filiais.">
+            <DCArtboard id="d4-sheet"     label="Brand sheet"  width={1200} height={880}><D4BrandSheet /></DCArtboard>
+            <DCArtboard id="d4-login"     label="Login"        width={1120} height={720}><D4Login /></DCArtboard>
+            <DCArtboard id="d4-dashboard" label="Dashboard"    width={1280} height={820}><D4Dashboard /></DCArtboard>
+            <DCArtboard id="d4-mobile"    label="Mobile · início" width={360} height={720}><D4Mobile /></DCArtboard>
+          </DCSection>
+        </DesignCanvas>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<BrandingHub />);
+  </script>
+</body>
+</html>
