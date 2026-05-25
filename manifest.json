@@ -1,0 +1,18 @@
+{
+  "name": "DiChurch",
+  "short_name": "DiChurch",
+  "start_url": "./mobile-app.html",
+  "display": "standalone",
+  "background_color": "#F7F8FB",
+  "theme_color": "#4F46E5",
+  "description": "Organização que acolhe. Gestão moderna para igrejas.",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

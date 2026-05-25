@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <!-- viewport-fit=cover é essencial para que o app fique em tela cheia sob a notch no iOS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>DiChurch</title>
+  
+  <!-- Manifesto PWA -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4F46E5" />
+  
+  <!-- Ícone e Configurações para iOS (Apple Touch Icon) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="DiChurch" />
+  <link rel="apple-touch-icon" href="./assets/logo.svg" />
+  
+  <link rel="stylesheet" href="./colors_and_type.css" />
+  
+  <style>
+    /* Estilos globais para a casca do app mobile */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-canvas, #F7F8FB);
+      font-family: var(--font-sans);
+      user-select: none;
+      -webkit-user-select: none;
+      /* Evita scroll elástico irritante no iOS */
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+    
+    #root {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    
+    /* Splash Screen de Carregamento inicial do React/Babel */
+    .app-loader {
+      position: fixed;
+      inset: 0;
+      background: #0A0B14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 300ms ease;
+    }
+    
+    .app-loader.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .loader-logo {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 24px;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    
+    .loader-title {
+      color: #FFFFFF;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    
+    .loader-subtitle {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 13px;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+  </style>
+
+  <!-- React & Babel da unpkg (serão cacheados pelo Service Worker) -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Tela de carregamento enquanto o Babel transpila os componentes na primeira abertura -->
+  <div class="app-loader" id="loader">
+    <svg class="loader-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="#4F46E5"></rect>
+      <path d="M14 13.5h11.2c6.4 0 11.3 4.6 11.3 10.5S31.6 34.5 25.2 34.5H14V13.5z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"></path>
+      <circle cx="35.5" cy="14" r="3" fill="#10B981"></circle>
+    </svg>
+    <div class="loader-title">DiChurch</div>
+    <div class="loader-subtitle">Carregando protótipo mobile...</div>
+  </div>
+
+  <div id="root"></div>
+
+  <!-- Seta flag global ANTES de carregar os componentes para ativar modo tela cheia -->
+  <script>
+    window.isStandaloneMobile = true;
+  </script>
+
+  <!-- Data + Scripts dos Componentes Mobile (mesmos do protótipo) -->
+  <script type="text/babel" src="./ui_kits/web_app/data.jsx"></script>
+  <script type="text/babel" src="./ui_kits/mobile/ios-frame.jsx"></script>
+  <script type="text/babel" src="./ui_kits/mobile/mobile-components.jsx"></script>
+  <script type="text/babel" src="./ui_kits/mobile/MobileHome.jsx"></script>
+  <script type="text/babel" src="./ui_kits/mobile/MobileSchedules.jsx"></script>
+  <script type="text/babel" src="./ui_kits/mobile/MobileCommunication.jsx"></script>
+  <script type="text/babel" src="./ui_kits/mobile/MobileMembers.jsx"></script>
+  <script type="text/babel" src="./ui_kits/mobile/InteractivePhone.jsx"></script>
+
+  <script type="text/babel">
+    // Renderiza a aplicação interativa diretamente
+    try {
+      ReactDOM.createRoot(document.getElementById('root')).render(<InteractivePhone />);
+      
+      // Esconde o splash loader
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        if (loader) {
+          loader.classList.add('fade-out');
+          setTimeout(() => loader.remove(), 300);
+        }
+      }, 500);
+    } catch (e) {
+      console.error("Erro na renderização", e);
+      document.getElementById('loader').innerHTML = '<div style="color:red;padding:20px;">Ocorreu um erro ao compilar o protótipo: ' + e.message + '</div>';
+    }
+
+    // Registro do Service Worker para suporte PWA/Offline
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => {
+            console.log('Service Worker registrado com sucesso:', reg.scope);
+          })
+          .catch((err) => {
+            console.error('Falha ao registrar o Service Worker:', err);
+          });
+      });
+    }
+  </script>
+</body>
+</html>

@@ -107,10 +107,15 @@ function iconBtnStyle() {
 
 // ────────────── Bottom nav ──────────────
 function MBottomNav({ active, onChange, items }) {
+  const isStandalone = window.isStandaloneMobile;
+  const pb = isStandalone ? 'env(safe-area-inset-bottom, 16px)' : '16px';
+  const h = isStandalone ? 'calc(64px + env(safe-area-inset-bottom, 16px))' : '80px';
+  const pt = isStandalone ? '6px' : '10px';
+
   return (
     <div style={{
       position: 'absolute', left: 0, right: 0, bottom: 0,
-      height: 80, paddingBottom: 16,
+      height: h, paddingBottom: pb,
       background: 'rgba(255,255,255,0.92)',
       backdropFilter: 'blur(14px) saturate(180%)',
       WebkitBackdropFilter: 'blur(14px) saturate(180%)',
@@ -123,7 +128,7 @@ function MBottomNav({ active, onChange, items }) {
           style={{
             flex: 1, height: '100%', border: 'none', background: 'none',
             display: 'flex', flexDirection: 'column', alignItems: 'center',
-            gap: 3, paddingTop: 10, cursor: 'pointer',
+            gap: 3, paddingTop: pt, cursor: 'pointer',
             color: active === it.id ? '#4F46E5' : '#9BA2B5',
             fontFamily: 'inherit',
           }}
@@ -279,6 +284,43 @@ function MCard({ children, onClick, padded = true, style }) {
 
 // ────────────── Phone shell ──────────────
 function MPhone({ children, label, withNav, navItems, navActive, onNavChange, fab, sheet, toast, notification }) {
+  if (window.isStandaloneMobile) {
+    const navH = withNav ? 'calc(64px + env(safe-area-inset-bottom, 16px))' : 'env(safe-area-inset-bottom, 0px)';
+    return (
+      <div style={{
+        position: 'fixed', inset: 0,
+        paddingTop: 'env(safe-area-inset-top, 24px)',
+        paddingBottom: navH,
+        overflow: 'hidden', background: '#F7F8FB',
+        display: 'flex', flexDirection: 'column',
+      }}>
+        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden', position: 'relative' }}>
+          {children}
+        </div>
+        {notification}
+        {fab && React.cloneElement(fab, {
+          style: {
+            ...fab.props.style,
+            position: 'absolute',
+            right: 16,
+            bottom: withNav ? 'calc(80px + env(safe-area-inset-bottom, 16px) + 16px)' : 'calc(env(safe-area-inset-bottom, 0px) + 16px)',
+          }
+        })}
+        {sheet}
+        {toast && React.cloneElement(toast, {
+          style: {
+            ...toast.props.style,
+            position: 'absolute',
+            left: 16,
+            right: 16,
+            bottom: withNav ? 'calc(80px + env(safe-area-inset-bottom, 16px) + 20px)' : 'calc(env(safe-area-inset-bottom, 0px) + 20px)',
+          }
+        })}
+        {withNav && navItems && <MBottomNav active={navActive} onChange={onNavChange} items={navItems} />}
+      </div>
+    );
+  }
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
       <IOSDevice width={390} height={780} dark={false}>

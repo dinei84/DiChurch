@@ -52,7 +52,7 @@ function ScheduleList({ onTap, showNotification }) {
             role="Vocal principal · 3ª música"
             time="19:00 – 21:00"
             ministry="Louvor"
-            status="pending"
+            status={window.demoScheduleStatus || "pending"}
             highlight
             onTap={onTap}
           />
@@ -154,14 +154,34 @@ function ScheduleDetail({ onBack, onConfirm, onDecline }) {
 
       <div style={{ flex: 1, overflow: 'auto', padding: '14px 16px 100px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         {/* Your invite */}
-        <MCard style={{ padding: 16, background: '#FDF1DD', border: 'none' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
-            <Icon name="clock" size={14} style={{ color: '#D97706' }} />
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#92450C' }}>Aguardando sua resposta</span>
-          </div>
-          <div style={{ fontSize: 14, fontWeight: 600, color: '#0B1020' }}>Você foi convidada para tocar como vocal principal — 3ª música.</div>
-          <div style={{ fontSize: 12, color: '#92450C', marginTop: 4 }}>Convite enviado por Lucas Almeida há 2 horas</div>
-        </MCard>
+        {(window.demoScheduleStatus || 'pending') === 'pending' && (
+          <MCard style={{ padding: 16, background: '#FDF1DD', border: 'none' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+              <Icon name="clock" size={14} style={{ color: '#D97706' }} />
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#92450C' }}>Aguardando sua resposta</span>
+            </div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#0B1020' }}>Você foi convidada para tocar como vocal principal — 3ª música.</div>
+            <div style={{ fontSize: 12, color: '#92450C', marginTop: 4 }}>Convite enviado por Lucas Almeida há 2 horas</div>
+          </MCard>
+        )}
+        {window.demoScheduleStatus === 'confirmed' && (
+          <MCard style={{ padding: 16, background: '#E4F6EC', border: 'none' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+              <Icon name="check" size={14} style={{ color: '#16A364' }} />
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#10B981' }}>Presença Confirmada</span>
+            </div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#0B1020' }}>Sua presença está confirmada na escala. O líder foi avisado.</div>
+          </MCard>
+        )}
+        {window.demoScheduleStatus === 'declined' && (
+          <MCard style={{ padding: 16, background: '#FBE5E5', border: 'none' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+              <Icon name="x" size={14} style={{ color: '#DC2626' }} />
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#E03E3E' }}>Convite Recusado</span>
+            </div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#0B1020' }}>Você recusou este convite e sugeriu Rafael Ferreira como substituto.</div>
+          </MCard>
+        )}
 
         {/* Quick info */}
         <MCard padded={false}>
@@ -211,15 +231,26 @@ function ScheduleDetail({ onBack, onConfirm, onDecline }) {
       </div>
 
       {/* Sticky footer */}
-      <div style={{
-        position: 'absolute', left: 0, right: 0, bottom: 0,
-        padding: '12px 16px 28px', background: 'rgba(255,255,255,0.95)',
-        backdropFilter: 'blur(12px)', borderTop: '1px solid rgba(0,0,0,0.06)',
-        display: 'flex', gap: 8, zIndex: 5,
-      }}>
-        <MBtn variant="secondary" style={{ flex: 1 }} onClick={onDecline}>Recusar</MBtn>
-        <MBtn variant="primary" icon="check" style={{ flex: 2 }} onClick={onConfirm}>Confirmar presença</MBtn>
-      </div>
+      {(window.demoScheduleStatus || 'pending') === 'pending' ? (
+        <div style={{
+          position: 'absolute', left: 0, right: 0, bottom: 0,
+          padding: '12px 16px 28px', background: 'rgba(255,255,255,0.95)',
+          backdropFilter: 'blur(12px)', borderTop: '1px solid rgba(0,0,0,0.06)',
+          display: 'flex', gap: 8, zIndex: 5,
+        }}>
+          <MBtn variant="secondary" style={{ flex: 1 }} onClick={onDecline}>Recusar</MBtn>
+          <MBtn variant="primary" icon="check" style={{ flex: 2 }} onClick={onConfirm}>Confirmar presença</MBtn>
+        </div>
+      ) : (
+        <div style={{
+          position: 'absolute', left: 0, right: 0, bottom: 0,
+          padding: '12px 16px 28px', background: 'rgba(255,255,255,0.95)',
+          backdropFilter: 'blur(12px)', borderTop: '1px solid rgba(0,0,0,0.06)',
+          display: 'flex', gap: 8, zIndex: 5,
+        }}>
+          <MBtn variant="secondary" style={{ width: '100%' }} onClick={() => window.updateDemoScheduleStatus('pending')}>Alterar resposta (Resetar escala)</MBtn>
+        </div>
+      )}
     </>
   );
 }

@@ -321,7 +321,7 @@ function OnboardingWizard({ onBack, step: initialStep = 1, onFinish }) {
         {step < totalSteps ? (
           <MBtn variant="primary" iconRight="chevronR" style={{ width: '100%' }} onClick={() => setStep(step + 1)}>Continuar</MBtn>
         ) : (
-          <MBtn variant="primary" icon="check" style={{ width: '100%' }} onClick={onFinish}>Adicionar à igreja</MBtn>
+          <MBtn variant="primary" icon="check" style={{ width: '100%' }} onClick={() => onFinish(data)}>Adicionar à igreja</MBtn>
         )}
       </div>
     </>
